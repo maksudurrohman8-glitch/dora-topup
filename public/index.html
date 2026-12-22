@@ -196,10 +196,16 @@
         <h3 class="font-bold text-lg text-gray-800">ওয়ালেটে টাকা অ্যাড করুন</h3>
         <button type="button" onclick="closeModal('addmoney-modal')" class="text-gray-400 hover:text-gray-700"><i class="fa-solid fa-xmark text-xl"></i></button>
       </div>
-      <div class="bg-purple-50 text-purple-800 text-xs p-3 rounded-xl"><b>বিকাশ/নগদ পার্সোনাল:</b> 01767952819</div>
+      <div class="bg-pink-50 border border-pink-200 text-pink-900 text-xs p-3.5 rounded-xl space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <div><b>বিকাশ / নগদ পার্সোনাল:</b> <span id="payment-number-text" class="font-mono font-bold text-sm">01767952819</span></div>
+          <button type="button" onclick="copyPaymentNumber()" class="bg-pink-600 hover:bg-pink-700 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0">Copy</button>
+        </div>
+        <p class="text-[11px] text-pink-700">Send Money করে নিচে টাকার পরিমাণ ও Transaction ID (TrxID) দিন।</p>
+      </div>
       <div class="space-y-3">
         <input type="number" id="add-amount" placeholder="টাকার পরিমাণ" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
-        <input type="text" id="add-trx" placeholder="Transaction ID" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
+        <input type="text" id="add-trx" placeholder="Transaction ID (TrxID)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
         <button type="button" onclick="submitAddMoney()" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-bold shadow-md">রিকোয়েস্ট পাঠান</button>
       </div>
     </div>
@@ -231,7 +237,7 @@
         </div>
       </div>
 
-      <div class="bg-white p-4 rounded-2xl shadow-sm space-y-2">
+      <div class="bg-white p-4 rounded-2xl shadow-sm space-y-3">
         <h3 class="font-bold text-sm">নতুন প্যাকেজ যোগ করুন</h3>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
           <select id="new-cat-type" class="px-3 py-2 border rounded-xl text-sm">
@@ -245,7 +251,7 @@
             <button type="button" onclick="addCategoryPackage()" class="bg-gray-900 text-white px-3 rounded-xl text-sm font-bold">+</button>
           </div>
         </div>
-        <div id="admin-cat-list" class="flex flex-wrap gap-2 pt-2"></div>
+        <div id="admin-cat-list" class="space-y-2 pt-1"></div>
       </div>
 
       <div class="bg-white p-4 rounded-2xl shadow-sm space-y-2">
@@ -269,6 +275,7 @@
   </div>
 
   <script>
+    const PAYMENT_NUMBER = '01767952819';
     let adminPin = '';
     let adminUnlocked = false;
     let selectedCat = null;
@@ -276,6 +283,15 @@
 
     function esc(v) {
       return String(v ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    async function copyPaymentNumber() {
+      try {
+        await navigator.clipboard.writeText(PAYMENT_NUMBER);
+        alert(`নম্বর কপি হয়েছে: ${PAYMENT_NUMBER}`);
+      } catch {
+        alert(`বিকাশ/নগদ নম্বর: ${PAYMENT_NUMBER}`);
+      }
     }
 
     async function api(url, method = 'GET', body = null, requiresAdmin = false) {
@@ -292,7 +308,7 @@
       try {
         db = await api('/api/state');
         renderAll();
-      } catch (err) {
+      } catch {
         document.getElementById('notice-text').textContent = 'সার্ভার থেকে ডেটা লোড করা যায়নি';
       }
     }
@@ -311,6 +327,7 @@
     }
 
     function renderAll() {
+      document.getElementById('payment-number-text').textContent = PAYMENT_NUMBER;
       document.getElementById('header-balance').textContent = `${Number(db.balance || 0)}৳`;
       document.getElementById('account-balance').textContent = Number(db.balance || 0);
       document.getElementById('notice-text').textContent = db.notice || '';
@@ -432,7 +449,7 @@
         document.getElementById('admin-notice-input').value = db.notice || '';
         document.getElementById('admin-panel').classList.remove('hidden');
         renderAdmin();
-      } catch (err) {
+      } catch {
         adminPin = '';
         alert('ভুল PIN!');
       }
@@ -446,9 +463,20 @@
       document.getElementById('admin-stat-deposits').textContent = (db.deposits || []).filter(d => d.status === 'Pending').length;
       document.getElementById('admin-stat-balance').textContent = `${Number(db.balance || 0)}৳`;
 
-      document.getElementById('admin-cat-list').innerHTML = (db.categories || []).map(c =>
-        `<span class="bg-purple-50 text-purple-800 text-xs font-bold px-2.5 py-1 rounded-lg flex items-center gap-1.5">${esc(c.title)} <button type="button" onclick="deleteCategory(${Number(c.id)})" class="text-red-500">×</button></span>`
-      ).join('');
+      document.getElementById('admin-cat-list').innerHTML = (db.categories || []).map(c => {
+        const pkgs = (c.packages || []).map((p, idx) =>
+          `<button type="button" onclick="editPackage(${Number(c.id)}, ${idx})" class="bg-white border border-purple-200 hover:border-purple-500 text-gray-800 text-xs px-2.5 py-1 rounded-lg">${esc(p.name)} — <b>৳${esc(p.price)}</b> <i class="fa-solid fa-pen text-[10px] text-purple-600 ml-1"></i></button>`
+        ).join('');
+        return `
+          <div class="p-3 bg-purple-50/70 rounded-xl border border-purple-100 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-xs text-purple-900">${esc(c.title)}</span>
+              <button type="button" onclick="deleteCategory(${Number(c.id)})" class="text-red-600 text-xs font-bold">Delete</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">${pkgs}</div>
+          </div>
+        `;
+      }).join('');
 
       document.getElementById('admin-deposits-list').innerHTML = (db.deposits || []).length
         ? db.deposits.map(d => `
@@ -472,6 +500,26 @@
             : `<span class="text-xs font-bold ${o.status === 'Completed' ? 'text-green-600' : 'text-red-600'}">${esc(o.status)}</span>`}
         </div>
       `).join('');
+    }
+
+    async function editPackage(categoryId, packageIndex) {
+      const cat = (db.categories || []).find(c => Number(c.id) === Number(categoryId));
+      const pkg = cat && cat.packages ? cat.packages[packageIndex] : null;
+      if (!pkg) return;
+      const name = prompt('নতুন প্যাকেজের নাম:', pkg.name);
+      if (name === null) return;
+      const priceInput = prompt('নতুন দাম (৳):', pkg.price);
+      if (priceInput === null) return;
+      const price = Number(priceInput);
+      if (!name.trim() || !Number.isFinite(price) || price <= 0) return alert('সঠিক নাম ও দাম দিন!');
+      try {
+        const res = await api('/api/admin/packages', 'PUT', { categoryId, packageIndex, name: name.trim(), price }, true);
+        db = res.db;
+        renderAll();
+        alert('প্যাকেজ আপডেট হয়েছে!');
+      } catch (err) {
+        alert(err.message);
+      }
     }
 
     async function updateNotice() {
