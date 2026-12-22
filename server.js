@@ -18,7 +18,6 @@ const candidatePublicDirs = [
 const publicDir = candidatePublicDirs.find(dir => fs.existsSync(path.join(dir, 'index.html'))) || candidatePublicDirs[0];
 app.use(express.static(publicDir));
 
-// Render PostgreSQL Connection
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: process.env.DATABASE_URL ? { rejectUnauthorized: false } : false
@@ -90,6 +89,8 @@ const defaultDb = {
       pkg: 'Weekly',
       price: 158,
       uid: '15599597028',
+      trx: 'SEED-735897',
+      method: 'bKash',
       date: '21-12-2026 02:45 PM',
       status: 'Completed'
     },
@@ -99,6 +100,8 @@ const defaultDb = {
       pkg: 'Full Level Up (1270 Diamond)',
       price: 400,
       uid: '1313753201',
+      trx: 'SEED-732551',
+      method: 'bKash',
       date: '19-12-2026 05:19 PM',
       status: 'Completed'
     }
@@ -178,9 +181,11 @@ app.get('/api/state', async (req, res) => {
 
 app.post('/api/orders', async (req, res) => {
   try {
-    const { categoryId, packageIndex, uid } = req.body || {};
+    const { categoryId, packageIndex, uid, trx } = req.body || {};
     const cleanUid = String(uid || '').trim();
+    const cleanTrx = String(trx || '').trim();
     if (!cleanUid) return res.status(400).json({ error: 'Player ID required' });
+    if (!cleanTrx) return res.status(400).json({ error: 'bKash Transaction ID (TrxID) required' });
 
     const db = await readDb();
     const cat = db.categories.find(c => Number(c.id) === Number(categoryId));
@@ -189,16 +194,29 @@ app.post('/api/orders', async (req, res) => {
 
     const price = Number(pkg.price);
     if (!Number.isFinite(price) || price <= 0) return res.status(400).json({ error: 'Invalid price' });
-    if (db.balance < price) return res.status(400).json({ error: 'Insufficient balance' });
 
-    db.balance -= price;
+    const duplicate = db.orders.some(o => String(o.trx || '').toLowerCase() === cleanTrx.toLowerCase());
+    if (duplicate) return res.status(400).json({ error: 'এই TrxID দিয়ে আগেই অর্ডার করা হয়েছে' });
+
+    const orderId = Math.floor(736000 + Math.random() * 9000);
     db.orders.unshift({
-      id: Math.floor(736000 + Math.random() * 9000),
+      id: orderId,
       user: 'Ervan Islam YT',
       pkg: pkg.name,
       price,
       uid: cleanUid,
+      trx: cleanTrx,
+      method: 'bKash',
       date: new Date().toLocaleString('en-GB'),
+      status: 'Pending'
+    });
+
+    db.deposits.unshift({
+      id: Date.now(),
+      user: 'Ervan Islam YT',
+      amount: price,
+      trx: cleanTrx,
+      orderId,
       status: 'Pending'
     });
 
@@ -294,6 +312,31 @@ app.post('/api/admin/categories', async (req, res) => {
   }
 });
 
+app.put('/api/admin/packages', async (req, res) => {
+  if (!isAdmin(req)) return res.status(401).json({ error: 'Unauthorized' });
+  try {
+    const { categoryId, packageIndex, name, price } = req.body || {};
+    const cleanName = String(name || '').trim();
+    const numPrice = Number(price);
+    if (!cleanName || !Number.isFinite(numPrice) || numPrice <= 0) {
+      return res.status(400).json({ error: 'Invalid package name or price' });
+    }
+
+    const db = await readDb();
+    const cat = db.categories.find(c => Number(c.id) === Number(categoryId));
+    if (!cat || !Array.isArray(cat.packages) || !cat.packages[Number(packageIndex)]) {
+      return res.status(404).json({ error: 'Package not found' });
+    }
+
+    cat.packages[Number(packageIndex)] = { name: cleanName, price: numPrice };
+    const saved = await writeDb(db);
+    res.json({ ok: true, db: saved });
+  } catch (err) {
+    console.error('PUT /api/admin/packages error:', err);
+    res.status(500).json({ error: 'Package update failed' });
+  }
+});
+
 app.delete('/api/admin/categories/:id', async (req, res) => {
   if (!isAdmin(req)) return res.status(401).json({ error: 'Unauthorized' });
   try {
@@ -341,9 +384,6 @@ app.post('/api/admin/orders/:id', async (req, res) => {
 
     const nextStatus = req.body && req.body.status === 'Completed' ? 'Completed' : 'Rejected';
     ord.status = nextStatus;
-    if (nextStatus === 'Rejected') {
-      db.balance += Number(ord.price) || 0;
-    }
 
     const saved = await writeDb(db);
     res.json({ ok: true, db: saved });
