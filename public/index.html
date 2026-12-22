@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title> diamond TOPUP - Gaming Topup & Admin Panel</title>
+  <title>DORA TOPUP - Gaming Topup</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
@@ -28,8 +28,8 @@
           <i class="fa-solid fa-wallet text-xs"></i>
           <span id="header-balance">0৳</span>
         </button>
-        <button type="button" onclick="switchTab('account')" class="w-9 h-9 rounded-full bg-gray-900 text-white border-2 border-purple-500 flex items-center justify-center font-bold text-sm">
-          E
+        <button type="button" onclick="switchTab('account')" id="header-avatar" class="w-9 h-9 rounded-full bg-gray-900 text-white border-2 border-purple-500 flex items-center justify-center font-bold text-sm">
+          <i class="fa-regular fa-user text-xs"></i>
         </button>
       </div>
     </header>
@@ -58,21 +58,6 @@
         <i class="fa-solid fa-gamepad text-8xl text-white/10 absolute -right-2 -bottom-2 rotate-12"></i>
       </div>
 
-      <div class="grid grid-cols-3 gap-2.5">
-        <button type="button" onclick="alert('Telegram Support')" class="gradient-btn text-white rounded-xl p-2.5 flex items-center gap-2 shadow-sm text-left">
-          <div class="w-7 h-7 rounded-full bg-white text-purple-700 flex items-center justify-center shrink-0"><i class="fa-brands fa-telegram text-sm"></i></div>
-          <div class="leading-tight"><div class="text-[9px] text-purple-200 uppercase">Support</div><div class="text-xs font-bold">Telegram</div></div>
-        </button>
-        <button type="button" onclick="alert('Join Group')" class="gradient-btn text-white rounded-xl p-2.5 flex items-center gap-2 shadow-sm text-left">
-          <div class="w-7 h-7 rounded-full bg-white text-purple-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-users text-xs"></i></div>
-          <div class="leading-tight"><div class="text-[9px] text-purple-200 uppercase">Group</div><div class="text-xs font-bold">Group</div></div>
-        </button>
-        <button type="button" onclick="alert('WhatsApp Chat')" class="gradient-btn text-white rounded-xl p-2.5 flex items-center gap-2 shadow-sm text-left">
-          <div class="w-7 h-7 rounded-full bg-white text-purple-700 flex items-center justify-center shrink-0"><i class="fa-brands fa-whatsapp text-sm"></i></div>
-          <div class="leading-tight"><div class="text-[9px] text-purple-200 uppercase">Chat</div><div class="text-xs font-bold">WhatsApp</div></div>
-        </button>
-      </div>
-
       <div>
         <h3 class="text-sm font-bold text-indigo-900 uppercase tracking-wide border-l-4 border-purple-600 pl-2 mb-3">Special Offer</h3>
         <div class="grid grid-cols-3 gap-3" id="special-offer-grid"></div>
@@ -94,7 +79,7 @@
               </div>
             </div>
           </div>
-          <button type="button" onclick="loadState()" class="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-purple-600">
+          <button type="button" onclick="loadState()" class="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-500">
             <i class="fa-solid fa-rotate-right text-xs"></i>
           </button>
         </div>
@@ -120,43 +105,52 @@
       <div id="my-codes-list" class="space-y-2.5"></div>
     </main>
 
-    <!-- TAB 4: MY ACCOUNT -->
+    <!-- TAB 4: ACCOUNT (NO ADMIN BUTTON HERE) -->
     <main id="tab-account" class="p-4 space-y-4 hidden">
-      <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 text-center">
-        <div class="w-20 h-20 rounded-full mx-auto border-4 border-purple-100 bg-gray-900 text-white flex items-center justify-center text-3xl font-bold mb-3">E</div>
-        <div class="flex items-center justify-center gap-2">
-          <h2 class="text-xl font-bold text-gray-900">Ervan Islam YT</h2>
-          <span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Verified</span>
+      <div id="account-logged-out" class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 text-center space-y-3">
+        <div class="w-16 h-16 rounded-full mx-auto bg-purple-100 text-purple-700 flex items-center justify-center text-2xl"><i class="fa-solid fa-user-lock"></i></div>
+        <h2 class="text-lg font-bold text-gray-900">আপনার অ্যাকাউন্টে লগইন করুন</h2>
+        <p class="text-xs text-gray-500">অর্ডার করতে এবং নিজের অর্ডার হিস্ট্রি দেখতে লগইন বা নতুন অ্যাকাউন্ট খুলুন।</p>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="openAuthModal('login')" class="flex-1 gradient-btn text-white py-2.5 rounded-xl font-bold text-sm">লগইন</button>
+          <button type="button" onclick="openAuthModal('register')" class="flex-1 bg-gray-900 text-white py-2.5 rounded-xl font-bold text-sm">নতুন অ্যাকাউন্ট</button>
         </div>
-        <p class="text-xs text-gray-500 mt-1">Support PIN: <span class="font-bold text-gray-700">384651</span></p>
-        <button type="button" onclick="promptAdminLogin()" class="mt-4 w-full bg-gray-900 hover:bg-gray-800 text-white py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 shadow-md">
-          <i class="fa-solid fa-shield-halved text-yellow-400"></i> Open Admin Panel
-        </button>
       </div>
 
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
-        <div class="flex justify-between items-center mb-1">
-          <span class="text-xs font-semibold text-gray-500">Wallet Balance</span>
-          <button type="button" onclick="loadState()" class="text-gray-400 hover:text-purple-600"><i class="fa-solid fa-rotate-right text-xs"></i></button>
+      <div id="account-logged-in" class="hidden space-y-4">
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 text-center">
+          <div id="account-avatar" class="w-20 h-20 rounded-full mx-auto border-4 border-purple-100 bg-gray-900 text-white flex items-center justify-center text-3xl font-bold mb-3">U</div>
+          <h2 class="text-xl font-bold text-gray-900" id="account-name">Customer</h2>
+          <p class="text-xs text-gray-500 mt-1" id="account-phone">017xxxxxxxx</p>
+          <button type="button" onclick="logoutUser()" class="mt-4 w-full bg-red-50 hover:bg-red-100 text-red-600 py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-right-from-bracket"></i> লগআউট করুন
+          </button>
         </div>
-        <div class="text-3xl font-bold text-gray-900 mb-4">Tk <span id="account-balance">0</span></div>
-        <button type="button" onclick="openAddMoneyModal()" class="w-full bg-gradient-to-r from-slate-900 to-blue-700 text-white py-3 rounded-xl font-bold text-sm shadow-lg">Add Money</button>
-      </div>
 
-      <div class="gradient-gold rounded-2xl p-5 text-white text-center shadow-lg">
-        <div class="text-xs uppercase tracking-wider text-yellow-100">Current Rank</div>
-        <div class="text-2xl font-bold" id="current-rank-title">Gold Member</div>
-        <div class="text-xs text-yellow-100 mt-1" id="current-rank-sub">Level 3</div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3">
-        <div class="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm">
-          <div class="text-[10px] text-gray-400 font-bold uppercase">Orders</div>
-          <div class="text-lg font-bold text-gray-800" id="stat-total-orders">0</div>
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+          <div class="flex justify-between items-center mb-1">
+            <span class="text-xs font-semibold text-gray-500">Wallet Balance</span>
+            <button type="button" onclick="loadState()" class="text-gray-400 hover:text-purple-600"><i class="fa-solid fa-rotate-right text-xs"></i></button>
+          </div>
+          <div class="text-3xl font-bold text-gray-900 mb-4">Tk <span id="account-balance">0</span></div>
+          <button type="button" onclick="openAddMoneyModal()" class="w-full bg-gradient-to-r from-slate-900 to-blue-700 text-white py-3 rounded-xl font-bold text-sm shadow-lg">Add Money</button>
         </div>
-        <div class="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm">
-          <div class="text-[10px] text-gray-400 font-bold uppercase">Total Spend</div>
-          <div class="text-lg font-bold text-gray-800" id="stat-total-spend">0 Tk</div>
+
+        <div class="gradient-gold rounded-2xl p-5 text-white text-center shadow-lg">
+          <div class="text-xs uppercase tracking-wider text-yellow-100">Current Rank</div>
+          <div class="text-2xl font-bold" id="current-rank-title">Silver Member</div>
+          <div class="text-xs text-yellow-100 mt-1" id="current-rank-sub">Level 2</div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm">
+            <div class="text-[10px] text-gray-400 font-bold uppercase">Orders</div>
+            <div class="text-lg font-bold text-gray-800" id="stat-total-orders">0</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm">
+            <div class="text-[10px] text-gray-400 font-bold uppercase">Total Spend</div>
+            <div class="text-lg font-bold text-gray-800" id="stat-total-spend">0 Tk</div>
+          </div>
         </div>
       </div>
     </main>
@@ -174,18 +168,35 @@
     </nav>
   </div>
 
+  <!-- AUTH MODAL (LOGIN / REGISTER) -->
+  <div id="auth-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-3">
+        <h3 class="font-bold text-lg text-gray-800" id="auth-modal-title">লগইন করুন</h3>
+        <button type="button" onclick="closeModal('auth-modal')" class="text-gray-400"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="space-y-3">
+        <input type="text" id="auth-name" placeholder="আপনার নাম" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm hidden" />
+        <input type="tel" id="auth-phone" placeholder="মোবাইল নম্বর (যেমন: 017xxxxxxxx)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
+        <input type="password" id="auth-pass" placeholder="পাসওয়ার্ড" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
+        <button type="button" onclick="submitAuth()" id="auth-submit-btn" class="w-full gradient-btn text-white py-3 rounded-xl font-bold shadow-md">লগইন করুন</button>
+        <button type="button" onclick="toggleAuthMode()" id="auth-switch-btn" class="w-full text-xs text-purple-700 font-semibold">নতুন অ্যাকাউন্ট খুলতে চান? এখানে চাপুন</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ORDER MODAL (ONLY bKash + Package + UID + TrxID) -->
   <div id="order-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-3.5">
       <div class="flex justify-between items-center border-b pb-3">
         <h3 class="font-bold text-lg text-gray-800" id="modal-pkg-title">UID Topup</h3>
-        <button type="button" onclick="closeModal('order-modal')" class="text-gray-400 hover:text-gray-700"><i class="fa-solid fa-xmark text-xl"></i></button>
+        <button type="button" onclick="closeModal('order-modal')" class="text-gray-400"><i class="fa-solid fa-xmark text-xl"></i></button>
       </div>
 
       <div class="bg-pink-50 border border-pink-200 text-pink-900 text-xs p-3 rounded-xl space-y-1">
         <div class="flex items-center justify-between gap-2">
           <div><b>বিকাশ পার্সোনাল (Send Money):</b> <span class="font-mono font-bold text-sm">01767952819</span></div>
-          <button type="button" onclick="copyPaymentNumber()" class="bg-pink-600 hover:bg-pink-700 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0">Copy</button>
+          <button type="button" onclick="copyPaymentNumber()" class="bg-pink-600 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0">Copy</button>
         </div>
         <div class="text-[11px] text-pink-700">শুধুমাত্র বিকাশে টাকা পাঠিয়ে নিচে Package, UID ও TrxID দিন।</div>
       </div>
@@ -199,38 +210,38 @@
     </div>
   </div>
 
-  <!-- ADD MONEY MODAL (UNCHANGED) -->
+  <!-- ADD MONEY MODAL (UNCHANGED FLOW) -->
   <div id="addmoney-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-4">
       <div class="flex justify-between items-center border-b pb-3">
         <h3 class="font-bold text-lg text-gray-800">ওয়ালেটে টাকা অ্যাড করুন</h3>
-        <button type="button" onclick="closeModal('addmoney-modal')" class="text-gray-400 hover:text-gray-700"><i class="fa-solid fa-xmark text-xl"></i></button>
+        <button type="button" onclick="closeModal('addmoney-modal')" class="text-gray-400"><i class="fa-solid fa-xmark text-xl"></i></button>
       </div>
-      <div class="bg-purple-50 text-purple-800 text-xs p-3 rounded-xl"><b>বিকাশ/নগদ পার্সোনাল:</b> 01700-000000</div>
+      <div class="bg-purple-50 text-purple-800 text-xs p-3 rounded-xl"><b>বিকাশ পার্সোনাল:</b> 01767952819</div>
       <div class="space-y-3">
         <input type="number" id="add-amount" placeholder="টাকার পরিমাণ" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
         <input type="text" id="add-trx" placeholder="Transaction ID" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
-        <button type="button" onclick="submitAddMoney()" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-bold shadow-md">রিকোয়েস্ট পাঠান</button>
+        <button type="button" onclick="submitAddMoney()" class="w-full bg-green-600 text-white py-3 rounded-xl font-bold shadow-md">রিকোয়েস্ট পাঠান</button>
       </div>
     </div>
   </div>
 
-  <!-- ADMIN PANEL -->
+  <!-- HIDDEN ADMIN PANEL (Open via ?admin=1) -->
   <div id="admin-panel" class="fixed inset-0 bg-gray-100 z-50 hidden overflow-y-auto">
     <div class="max-w-3xl mx-auto p-4 md:p-6 space-y-5">
       <div class="bg-gray-900 text-white rounded-2xl p-4 flex items-center justify-between shadow-lg">
         <div>
           <h2 class="text-xl font-bold">DORA Admin Panel</h2>
-          <p class="text-xs text-gray-400">অর্ডার, টাকা, প্যাকেজ ও কোড কন্ট্রোল</p>
+          <p class="text-xs text-gray-400">অর্ডার, টাকা, প্যাকেজ ও ইউজার কন্ট্রোল</p>
         </div>
-        <button type="button" onclick="closeAdminPanel()" class="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-xl text-sm font-bold">ফিরুন</button>
+        <button type="button" onclick="closeAdminPanel()" class="bg-white/10 px-4 py-2 rounded-xl text-sm font-bold">ফিরুন</button>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div class="bg-white p-4 rounded-2xl shadow-sm"><div class="text-xs text-gray-500">মোট অর্ডার</div><div class="text-2xl font-bold" id="admin-stat-orders">0</div></div>
         <div class="bg-white p-4 rounded-2xl shadow-sm"><div class="text-xs text-gray-500">পেন্ডিং</div><div class="text-2xl font-bold text-amber-600" id="admin-stat-pending">0</div></div>
         <div class="bg-white p-4 rounded-2xl shadow-sm"><div class="text-xs text-gray-500">ডিপোজিট পেন্ডিং</div><div class="text-2xl font-bold text-blue-600" id="admin-stat-deposits">0</div></div>
-        <div class="bg-white p-4 rounded-2xl shadow-sm"><div class="text-xs text-gray-500">ব্যালেন্স</div><div class="text-2xl font-bold text-green-600" id="admin-stat-balance">0৳</div></div>
+        <div class="bg-white p-4 rounded-2xl shadow-sm"><div class="text-xs text-gray-500">মোট ইউজার</div><div class="text-2xl font-bold text-purple-600" id="admin-stat-users">0</div></div>
       </div>
 
       <div class="bg-white p-4 rounded-2xl shadow-sm space-y-2">
@@ -242,7 +253,7 @@
       </div>
 
       <div class="bg-white p-4 rounded-2xl shadow-sm space-y-3">
-        <h3 class="font-bold text-sm">নতুন প্যাকেজ যোগ করুন</h3>
+        <h3 class="font-bold text-sm">নতুন প্যাকেজ যোগ করুন (পুরোনো প্যাকেজে চাপলে Edit হবে)</h3>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
           <select id="new-cat-type" class="px-3 py-2 border rounded-xl text-sm">
             <option value="topup">Topup</option>
@@ -280,27 +291,26 @@
 
   <script>
     const BKASH_NUMBER = '01767952819';
+    let authToken = localStorage.getItem('dora_token') || '';
+    let authMode = 'login';
     let adminPin = '';
-    let adminUnlocked = false;
+    let adminDb = null;
     let selectedCat = null;
-    let db = { balance: 0, notice: '', categories: [], orders: [], deposits: [], codes: [] };
+    let state = { notice: '', categories: [], recentOrders: [], user: null, myOrders: [], codes: [] };
 
     function esc(v) {
       return String(v ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
     async function copyPaymentNumber() {
-      try {
-        await navigator.clipboard.writeText(BKASH_NUMBER);
-        alert(`বিকাশ নম্বর কপি হয়েছে: ${BKASH_NUMBER}`);
-      } catch {
-        alert(`বিকাশ নম্বর: ${BKASH_NUMBER}`);
-      }
+      try { await navigator.clipboard.writeText(BKASH_NUMBER); alert(`বিকাশ নম্বর কপি হয়েছে: ${BKASH_NUMBER}`); }
+      catch { alert(`বিকাশ নম্বর: ${BKASH_NUMBER}`); }
     }
 
     async function api(url, method = 'GET', body = null, requiresAdmin = false) {
       const headers = {};
       if (body !== null) headers['Content-Type'] = 'application/json';
+      if (authToken) headers['x-auth-token'] = authToken;
       if (requiresAdmin) headers['x-admin-pin'] = adminPin;
       const res = await fetch(url, { method, headers, body: body !== null ? JSON.stringify(body) : undefined });
       const data = await res.json().catch(() => ({}));
@@ -310,7 +320,7 @@
 
     async function loadState() {
       try {
-        db = await api('/api/state');
+        state = await api('/api/state');
         renderAll();
       } catch {
         document.getElementById('notice-text').textContent = 'সার্ভার থেকে ডেটা লোড করা যায়নি';
@@ -330,83 +340,119 @@
       a.classList.add('text-purple-600');
     }
 
+    function openAuthModal(mode = 'login') {
+      authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('auth-modal-title').textContent = isReg ? 'নতুন অ্যাকাউন্ট খুলুন' : 'লগইন করুন';
+      document.getElementById('auth-name').classList.toggle('hidden', !isReg);
+      document.getElementById('auth-submit-btn').textContent = isReg ? 'অ্যাকাউন্ট খুলুন' : 'লগইন করুন';
+      document.getElementById('auth-switch-btn').textContent = isReg ? 'আগে থেকেই অ্যাকাউন্ট আছে? লগইন করুন' : 'নতুন অ্যাকাউন্ট খুলতে চান? এখানে চাপুন';
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+
+    function toggleAuthMode() { openAuthModal(authMode === 'login' ? 'register' : 'login'); }
+
+    async function submitAuth() {
+      const name = document.getElementById('auth-name').value.trim();
+      const phone = document.getElementById('auth-phone').value.trim();
+      const password = document.getElementById('auth-pass').value;
+      try {
+        const endpoint = authMode === 'register' ? '/api/auth/register' : '/api/auth/login';
+        const res = await api(endpoint, 'POST', { name, phone, password });
+        authToken = res.token;
+        localStorage.setItem('dora_token', authToken);
+        state = res.state;
+        closeModal('auth-modal');
+        document.getElementById('auth-pass').value = '';
+        renderAll();
+        alert(authMode === 'register' ? 'অ্যাকাউন্ট তৈরি সফল হয়েছে!' : 'লগইন সফল হয়েছে!');
+      } catch (err) { alert(err.message); }
+    }
+
+    async function logoutUser() {
+      try { await api('/api/auth/logout', 'POST'); } catch {}
+      authToken = '';
+      localStorage.removeItem('dora_token');
+      await loadState();
+    }
+
     function renderAll() {
-      document.getElementById('header-balance').textContent = `${Number(db.balance || 0)}৳`;
-      document.getElementById('account-balance').textContent = Number(db.balance || 0);
-      document.getElementById('notice-text').textContent = db.notice || '';
+      const bal = state.user ? Number(state.user.balance || 0) : 0;
+      document.getElementById('header-balance').textContent = `${bal}৳`;
+      document.getElementById('notice-text').textContent = state.notice || '';
 
-      const userOrders = (db.orders || []).filter(o => o.user === 'Ervan Islam YT');
-      const totalSpend = userOrders.filter(o => o.status === 'Completed').reduce((s, o) => s + Number(o.price || 0), 0);
-      document.getElementById('stat-total-orders').textContent = userOrders.length;
-      document.getElementById('stat-total-spend').textContent = `${totalSpend.toLocaleString()} Tk`;
+      const headerAvatar = document.getElementById('header-avatar');
+      if (state.user) {
+        headerAvatar.textContent = state.user.name.charAt(0).toUpperCase();
+        document.getElementById('account-logged-out').classList.add('hidden');
+        document.getElementById('account-logged-in').classList.remove('hidden');
+        document.getElementById('account-avatar').textContent = state.user.name.charAt(0).toUpperCase();
+        document.getElementById('account-name').textContent = state.user.name;
+        document.getElementById('account-phone').textContent = state.user.phone;
+        document.getElementById('account-balance').textContent = bal;
+        const spend = (state.myOrders || []).filter(o => o.status === 'Completed').reduce((s, o) => s + Number(o.price || 0), 0);
+        document.getElementById('stat-total-orders').textContent = (state.myOrders || []).length;
+        document.getElementById('stat-total-spend').textContent = `${spend} Tk`;
 
-      const rankTitle = document.getElementById('current-rank-title');
-      const rankSub = document.getElementById('current-rank-sub');
-      if (totalSpend > 5000) { rankTitle.textContent = 'Platinum Member'; rankSub.textContent = 'Level 4'; }
-      else if (totalSpend >= 1001) { rankTitle.textContent = 'Gold Member'; rankSub.textContent = 'Level 3'; }
-      else { rankTitle.textContent = 'Silver Member'; rankSub.textContent = 'Level 2'; }
+        const rankTitle = document.getElementById('current-rank-title');
+        const rankSub = document.getElementById('current-rank-sub');
+        if (spend > 5000) { rankTitle.textContent = 'Platinum Member'; rankSub.textContent = 'Level 4'; }
+        else if (spend >= 1001) { rankTitle.textContent = 'Gold Member'; rankSub.textContent = 'Level 3'; }
+        else { rankTitle.textContent = 'Silver Member'; rankSub.textContent = 'Level 2'; }
+      } else {
+        headerAvatar.innerHTML = '<i class="fa-regular fa-user text-xs"></i>';
+        document.getElementById('account-logged-out').classList.remove('hidden');
+        document.getElementById('account-logged-in').classList.add('hidden');
+      }
 
       const specialGrid = document.getElementById('special-offer-grid');
       const topupGrid = document.getElementById('topup-grid');
       specialGrid.innerHTML = '';
       topupGrid.innerHTML = '';
-
-      (db.categories || []).forEach(cat => {
+      (state.categories || []).forEach(cat => {
         const card = `
           <div onclick="openOrderModal(${Number(cat.id)})" class="bg-white rounded-2xl overflow-hidden shadow-sm border border-purple-100 cursor-pointer text-center flex flex-col">
             <div class="h-24 bg-gradient-to-br ${esc(cat.color || 'from-purple-600 to-indigo-800')} flex items-center justify-center text-white text-3xl">
               <i class="fa-solid ${esc(cat.icon || 'fa-gem')}"></i>
             </div>
-            <div class="p-2 flex-1 flex items-center justify-center">
-              <span class="text-[11px] font-bold text-gray-800 leading-tight">${esc(cat.title)}</span>
-            </div>
-          </div>
-        `;
+            <div class="p-2 flex-1 flex items-center justify-center"><span class="text-[11px] font-bold text-gray-800 leading-tight">${esc(cat.title)}</span></div>
+          </div>`;
         if (cat.type === 'special') specialGrid.innerHTML += card;
         else topupGrid.innerHTML += card;
       });
 
-      document.getElementById('recent-orders-list').innerHTML = (db.orders || []).slice(0, 4).map(o => `
-        <div class="bg-white p-3 rounded-xl flex items-center justify-between shadow-sm border border-gray-100">
-          <div>
-            <div class="font-bold text-sm">${esc(o.user)}</div>
-            <div class="text-[11px] text-gray-500">${esc(o.pkg)} - ৳${esc(o.price)}</div>
-          </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${o.status === 'Completed' ? 'bg-green-100 text-green-700' : o.status === 'Rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'}">${esc(o.status)}</span>
-        </div>
-      `).join('');
+      document.getElementById('recent-orders-list').innerHTML = (state.recentOrders || []).length
+        ? state.recentOrders.map(o => `
+            <div class="bg-white p-3 rounded-xl flex items-center justify-between shadow-sm border border-gray-100">
+              <div><div class="font-bold text-sm">${esc(o.user)}</div><div class="text-[11px] text-gray-500">${esc(o.pkg)} - ৳${esc(o.price)}</div></div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${o.status === 'Completed' ? 'bg-green-100 text-green-700' : o.status === 'Rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'}">${esc(o.status)}</span>
+            </div>`).join('')
+        : '<p class="text-xs text-gray-400 text-center">এখনো কোনো অর্ডার নেই।</p>';
 
-      document.getElementById('my-orders-list').innerHTML = userOrders.map(o => `
-        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 space-y-2 text-sm">
-          <div class="flex justify-between font-bold border-b pb-2">
-            <span>Order #${esc(o.id)}</span>
-            <span class="${o.status === 'Completed' ? 'text-green-600' : o.status === 'Rejected' ? 'text-red-600' : 'text-amber-600'}">${esc(o.status)}</span>
-          </div>
-          <div class="flex justify-between"><span class="text-gray-500">Package</span><b>${esc(o.pkg)}</b></div>
-          <div class="flex justify-between"><span class="text-gray-500">Price</span><b>৳${esc(o.price)}.00</b></div>
-          <div class="flex justify-between"><span class="text-gray-500">Player ID</span><b>${esc(o.uid)}</b></div>
-          <div class="flex justify-between"><span class="text-gray-500">bKash TrxID</span><b class="font-mono">${esc(o.trx || '-')}</b></div>
-        </div>
-      `).join('');
+      document.getElementById('my-orders-list').innerHTML = !state.user
+        ? `<div class="bg-gray-50 border border-dashed rounded-2xl p-6 text-center text-sm text-gray-500">অর্ডার দেখতে <button onclick="openAuthModal('login')" class="text-purple-700 font-bold underline">লগইন করুন</button></div>`
+        : (state.myOrders || []).length
+          ? state.myOrders.map(o => `
+              <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 space-y-2 text-sm">
+                <div class="flex justify-between font-bold border-b pb-2"><span>Order #${esc(o.id)}</span><span class="${o.status === 'Completed' ? 'text-green-600' : o.status === 'Rejected' ? 'text-red-600' : 'text-amber-600'}">${esc(o.status)}</span></div>
+                <div class="flex justify-between"><span class="text-gray-500">Package</span><b>${esc(o.pkg)}</b></div>
+                <div class="flex justify-between"><span class="text-gray-500">Price</span><b>৳${esc(o.price)}</b></div>
+                <div class="flex justify-between"><span class="text-gray-500">Player ID</span><b>${esc(o.uid)}</b></div>
+                <div class="flex justify-between"><span class="text-gray-500">bKash TrxID</span><b class="font-mono">${esc(o.trx)}</b></div>
+              </div>`).join('')
+          : '<div class="bg-gray-50 border border-dashed rounded-2xl p-6 text-center text-sm text-gray-500">আপনার কোনো অর্ডার নেই।</div>';
 
-      document.getElementById('my-codes-list').innerHTML = (db.codes || []).length
-        ? db.codes.map(c => `
-            <div class="bg-purple-50 border border-purple-200 p-3.5 rounded-2xl flex justify-between items-center">
-              <span class="font-mono font-bold text-purple-900">${esc(c.code)}</span>
-              <span class="text-xs text-gray-500">${esc(c.date)}</span>
-            </div>
-          `).join('')
-        : `<div class="bg-gray-50 border border-dashed rounded-2xl p-8 text-center text-gray-500 text-sm">কোনো কোড নেই।</div>`;
-
-      if (adminUnlocked) renderAdmin();
+      document.getElementById('my-codes-list').innerHTML = (state.codes || []).length
+        ? state.codes.map(c => `<div class="bg-purple-50 border border-purple-200 p-3.5 rounded-2xl flex justify-between items-center"><span class="font-mono font-bold text-purple-900">${esc(c.code)}</span><span class="text-xs text-gray-500">${esc(c.date)}</span></div>`).join('')
+        : '<div class="bg-gray-50 border border-dashed rounded-2xl p-8 text-center text-gray-500 text-sm">কোনো কোড নেই।</div>';
     }
 
     function openOrderModal(catId) {
-      selectedCat = (db.categories || []).find(c => Number(c.id) === Number(catId));
+      if (!state.user) return openAuthModal('login');
+      selectedCat = (state.categories || []).find(c => Number(c.id) === Number(catId));
       if (!selectedCat) return;
       document.getElementById('modal-pkg-title').textContent = selectedCat.title;
-      document.getElementById('order-subpkg').innerHTML = (selectedCat.packages || [])
-        .map((p, i) => `<option value="${i}">${esc(p.name)} - ৳${esc(p.price)}</option>`).join('');
+      document.getElementById('order-subpkg').innerHTML = (selectedCat.packages || []).map((p, i) => `<option value="${i}">${esc(p.name)} - ৳${esc(p.price)}</option>`).join('');
       document.getElementById('order-modal').classList.remove('hidden');
     }
 
@@ -414,31 +460,24 @@
       const uid = document.getElementById('order-uid').value.trim();
       const packageIndex = Number(document.getElementById('order-subpkg').value);
       const trx = document.getElementById('order-trx').value.trim();
-
       if (!uid) return alert('Player ID / UID দিন!');
       if (!trx) return alert('bKash Transaction ID (TrxID) দিন!');
-
       try {
-        const res = await api('/api/orders', 'POST', {
-          categoryId: selectedCat.id,
-          packageIndex,
-          uid,
-          trx,
-          paymentMethod: 'bkash'
-        });
-        db = res.db;
+        const res = await api('/api/orders', 'POST', { categoryId: selectedCat.id, packageIndex, uid, trx });
+        state = res.state;
         closeModal('order-modal');
         document.getElementById('order-uid').value = '';
         document.getElementById('order-trx').value = '';
         renderAll();
         switchTab('orders');
         alert('বিকাশ TrxID সহ অর্ডার সফলভাবে জমা হয়েছে!');
-      } catch (err) {
-        alert(err.message);
-      }
+      } catch (err) { alert(err.message); }
     }
 
-    function openAddMoneyModal() { document.getElementById('addmoney-modal').classList.remove('hidden'); }
+    function openAddMoneyModal() {
+      if (!state.user) return openAuthModal('login');
+      document.getElementById('addmoney-modal').classList.remove('hidden');
+    }
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
     async function submitAddMoney() {
@@ -447,7 +486,7 @@
       if (!amount || amount <= 0 || !trx) return alert('সঠিক পরিমাণ ও TrxID দিন!');
       try {
         const res = await api('/api/deposits', 'POST', { amount, trx });
-        db = res.db;
+        state = res.state;
         closeModal('addmoney-modal');
         document.getElementById('add-amount').value = '';
         document.getElementById('add-trx').value = '';
@@ -456,14 +495,16 @@
       } catch (err) { alert(err.message); }
     }
 
-    async function promptAdminLogin() {
+    async function checkHiddenAdminAccess() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') !== '1') return;
       const pin = prompt('Admin PIN দিন:');
-      if (pin === null) return;
+      if (!pin) return;
       try {
         adminPin = pin.trim();
-        await api('/api/admin/login', 'POST', { pin: adminPin });
-        adminUnlocked = true;
-        document.getElementById('admin-notice-input').value = db.notice || '';
+        const res = await api('/api/admin/login', 'POST', { pin: adminPin });
+        adminDb = res.adminState;
+        document.getElementById('admin-notice-input').value = adminDb.notice || '';
         document.getElementById('admin-panel').classList.remove('hidden');
         renderAdmin();
       } catch {
@@ -472,58 +513,38 @@
       }
     }
 
-    function closeAdminPanel() { adminUnlocked = false; document.getElementById('admin-panel').classList.add('hidden'); }
+    function closeAdminPanel() {
+      document.getElementById('admin-panel').classList.add('hidden');
+      history.replaceState({}, '', window.location.pathname);
+      loadState();
+    }
 
     function renderAdmin() {
-      document.getElementById('admin-stat-orders').textContent = (db.orders || []).length;
-      document.getElementById('admin-stat-pending').textContent = (db.orders || []).filter(o => o.status === 'Pending').length;
-      document.getElementById('admin-stat-deposits').textContent = (db.deposits || []).filter(d => d.status === 'Pending').length;
-      document.getElementById('admin-stat-balance').textContent = `${Number(db.balance || 0)}৳`;
+      if (!adminDb) return;
+      document.getElementById('admin-stat-orders').textContent = (adminDb.orders || []).length;
+      document.getElementById('admin-stat-pending').textContent = (adminDb.orders || []).filter(o => o.status === 'Pending').length;
+      document.getElementById('admin-stat-deposits').textContent = (adminDb.deposits || []).filter(d => d.status === 'Pending').length;
+      document.getElementById('admin-stat-users').textContent = (adminDb.users || []).length;
 
-      document.getElementById('admin-cat-list').innerHTML = (db.categories || []).map(c => {
+      document.getElementById('admin-cat-list').innerHTML = (adminDb.categories || []).map(c => {
         const pkgs = (c.packages || []).map((p, idx) =>
-          `<button type="button" onclick="editPackage(${Number(c.id)}, ${idx})" class="bg-white border border-purple-200 hover:border-purple-500 text-gray-800 text-xs px-2.5 py-1 rounded-lg">${esc(p.name)} — <b>৳${esc(p.price)}</b> <i class="fa-solid fa-pen text-[10px] text-purple-600 ml-1"></i></button>`
+          `<button type="button" onclick="editPackage(${Number(c.id)}, ${idx})" class="bg-white border border-purple-200 text-xs px-2.5 py-1 rounded-lg">${esc(p.name)} — <b>৳${esc(p.price)}</b> ✎</button>`
         ).join('');
-        return `
-          <div class="p-3 bg-purple-50/70 rounded-xl border border-purple-100 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-xs text-purple-900">${esc(c.title)}</span>
-              <button type="button" onclick="deleteCategory(${Number(c.id)})" class="text-red-600 text-xs font-bold">Delete</button>
-            </div>
-            <div class="flex flex-wrap gap-1.5">${pkgs}</div>
-          </div>
-        `;
+        return `<div class="p-3 bg-purple-50 rounded-xl space-y-2"><div class="flex justify-between"><span class="font-bold text-xs">${esc(c.title)}</span><button type="button" onclick="deleteCategory(${Number(c.id)})" class="text-red-600 text-xs font-bold">Delete</button></div><div class="flex flex-wrap gap-1.5">${pkgs}</div></div>`;
       }).join('');
 
-      document.getElementById('admin-deposits-list').innerHTML = (db.deposits || []).length
-        ? db.deposits.map(d => `
-            <div class="flex justify-between items-center p-3 bg-gray-50 rounded-xl border text-sm">
-              <div><b>${esc(d.amount)}৳</b> | TrxID: <span class="font-mono text-purple-700">${esc(d.trx)}</span></div>
-              ${d.status === 'Pending'
-                ? `<div class="flex gap-1.5"><button type="button" onclick="decideDeposit(${Number(d.id)},true)" class="bg-green-600 text-white px-2.5 py-1 rounded-lg text-xs font-bold">Approve</button><button type="button" onclick="decideDeposit(${Number(d.id)},false)" class="bg-red-600 text-white px-2.5 py-1 rounded-lg text-xs font-bold">Reject</button></div>`
-                : `<span class="text-xs font-bold ${d.status === 'Approved' ? 'text-green-600' : 'text-red-600'}">${esc(d.status)}</span>`}
-            </div>
-          `).join('')
+      document.getElementById('admin-deposits-list').innerHTML = (adminDb.deposits || []).length
+        ? adminDb.deposits.map(d => `<div class="flex justify-between items-center p-3 bg-gray-50 rounded-xl border text-sm"><div><b>${esc(d.amount)}৳</b> (${esc(d.userName || '')}) | TrxID: <span class="font-mono">${esc(d.trx)}</span></div>${d.status === 'Pending' ? `<div class="flex gap-1.5"><button type="button" onclick="decideDeposit(${Number(d.id)},true)" class="bg-green-600 text-white px-2.5 py-1 rounded-lg text-xs font-bold">Approve</button><button type="button" onclick="decideDeposit(${Number(d.id)},false)" class="bg-red-600 text-white px-2.5 py-1 rounded-lg text-xs font-bold">Reject</button></div>` : `<span class="text-xs font-bold">${esc(d.status)}</span>`}</div>`).join('')
         : '<p class="text-xs text-gray-400">কোনো রিকোয়েস্ট নেই।</p>';
 
-      document.getElementById('admin-orders-list').innerHTML = (db.orders || []).map(o => `
-        <div class="flex justify-between items-center p-3 bg-gray-50 rounded-xl border text-sm gap-2">
-          <div>
-            <div class="font-bold">#${esc(o.id)} - ${esc(o.pkg)} (৳${esc(o.price)})</div>
-            <div class="text-xs text-gray-500">UID: ${esc(o.uid)} | TrxID: <span class="font-mono">${esc(o.trx || '-')}</span></div>
-          </div>
-          ${o.status === 'Pending'
-            ? `<div class="flex gap-1.5"><button type="button" onclick="decideOrder(${Number(o.id)},'Completed')" class="bg-blue-600 text-white px-2.5 py-1 rounded-lg text-xs font-bold">Complete</button><button type="button" onclick="decideOrder(${Number(o.id)},'Rejected')" class="bg-red-600 text-white px-2.5 py-1 rounded-lg text-xs font-bold">Refund</button></div>`
-            : `<span class="text-xs font-bold ${o.status === 'Completed' ? 'text-green-600' : 'text-red-600'}">${esc(o.status)}</span>`}
-        </div>
-      `).join('');
+      document.getElementById('admin-orders-list').innerHTML = (adminDb.orders || []).map(o => `<div class="flex justify-between items-center p-3 bg-gray-50 rounded-xl border text-sm gap-2"><div><div class="font-bold">#${esc(o.id)} - ${esc(o.pkg)} (৳${esc(o.price)})</div><div class="text-xs text-gray-500">${esc(o.userName || '')} (${esc(o.phone || '')}) | UID: ${esc(o.uid)} | TrxID: <span class="font-mono">${esc(o.trx)}</span></div></div>${o.status === 'Pending' ? `<div class="flex gap-1.5"><button type="button" onclick="decideOrder(${Number(o.id)},'Completed')" class="bg-blue-600 text-white px-2.5 py-1 rounded-lg text-xs font-bold">Complete</button><button type="button" onclick="decideOrder(${Number(o.id)},'Rejected')" class="bg-red-600 text-white px-2.5 py-1 rounded-lg text-xs font-bold">Reject</button></div>` : `<span class="text-xs font-bold">${esc(o.status)}</span>`}</div>`).join('');
     }
 
     async function editPackage(categoryId, packageIndex) {
-      const cat = (db.categories || []).find(c => Number(c.id) === Number(categoryId));
+      const cat = (adminDb.categories || []).find(c => Number(c.id) === Number(categoryId));
       const pkg = cat && cat.packages ? cat.packages[packageIndex] : null;
       if (!pkg) return;
-      const name = prompt('নতুন প্যাকেজের নাম:', pkg.name);
+      const name = prompt('নতুন নাম:', pkg.name);
       if (name === null) return;
       const priceInput = prompt('নতুন দাম (৳):', pkg.price);
       if (priceInput === null) return;
@@ -531,18 +552,14 @@
       if (!name.trim() || !Number.isFinite(price) || price <= 0) return alert('সঠিক নাম ও দাম দিন!');
       try {
         const res = await api('/api/admin/packages', 'PUT', { categoryId, packageIndex, name: name.trim(), price }, true);
-        db = res.db;
-        renderAll();
-        alert('প্যাকেজ আপডেট হয়েছে!');
-      } catch (err) {
-        alert(err.message);
-      }
+        adminDb = res.adminState; renderAdmin(); alert('প্যাকেজ আপডেট হয়েছে!');
+      } catch (err) { alert(err.message); }
     }
 
     async function updateNotice() {
       const notice = document.getElementById('admin-notice-input').value.trim();
       if (!notice) return;
-      try { const res = await api('/api/admin/notice', 'POST', { notice }, true); db = res.db; renderAll(); alert('নোটিশ আপডেট হয়েছে।'); }
+      try { const res = await api('/api/admin/notice', 'POST', { notice }, true); adminDb = res.adminState; alert('নোটিশ আপডেট হয়েছে।'); }
       catch (err) { alert(err.message); }
     }
 
@@ -554,37 +571,37 @@
       if (!title || !pkgName || !price) return alert('সব তথ্য দিন!');
       try {
         const res = await api('/api/admin/categories', 'POST', { type, title, pkgName, price }, true);
-        db = res.db;
+        adminDb = res.adminState;
         document.getElementById('new-cat-title').value = '';
         document.getElementById('new-pkg-name').value = '';
         document.getElementById('new-pkg-price').value = '';
-        renderAll();
+        renderAdmin();
       } catch (err) { alert(err.message); }
     }
 
     async function deleteCategory(id) {
-      try { const res = await api(`/api/admin/categories/${id}`, 'DELETE', null, true); db = res.db; renderAll(); }
+      try { const res = await api(`/api/admin/categories/${id}`, 'DELETE', null, true); adminDb = res.adminState; renderAdmin(); }
       catch (err) { alert(err.message); }
     }
 
     async function addUserCode() {
       const code = document.getElementById('new-code-text').value.trim();
       if (!code) return;
-      try { const res = await api('/api/admin/codes', 'POST', { code }, true); db = res.db; document.getElementById('new-code-text').value = ''; renderAll(); }
+      try { const res = await api('/api/admin/codes', 'POST', { code }, true); adminDb = res.adminState; document.getElementById('new-code-text').value = ''; renderAdmin(); alert('কোড পাঠানো হয়েছে।'); }
       catch (err) { alert(err.message); }
     }
 
     async function decideDeposit(id, approve) {
-      try { const res = await api(`/api/admin/deposits/${id}`, 'POST', { approve }, true); db = res.db; renderAll(); }
+      try { const res = await api(`/api/admin/deposits/${id}`, 'POST', { approve }, true); adminDb = res.adminState; renderAdmin(); }
       catch (err) { alert(err.message); }
     }
 
     async function decideOrder(id, status) {
-      try { const res = await api(`/api/admin/orders/${id}`, 'POST', { status }, true); db = res.db; renderAll(); }
+      try { const res = await api(`/api/admin/orders/${id}`, 'POST', { status }, true); adminDb = res.adminState; renderAdmin(); }
       catch (err) { alert(err.message); }
     }
 
-    loadState();
+    loadState().then(checkHiddenAdminAccess);
   </script>
 </body>
 </html>
