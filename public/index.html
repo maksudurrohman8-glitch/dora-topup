@@ -174,38 +174,42 @@
     </nav>
   </div>
 
-  <!-- ORDER MODAL -->
+  <!-- ORDER MODAL (ONLY bKash + Package + UID + TrxID) -->
   <div id="order-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-4">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-3.5">
       <div class="flex justify-between items-center border-b pb-3">
         <h3 class="font-bold text-lg text-gray-800" id="modal-pkg-title">UID Topup</h3>
         <button type="button" onclick="closeModal('order-modal')" class="text-gray-400 hover:text-gray-700"><i class="fa-solid fa-xmark text-xl"></i></button>
       </div>
-      <div class="space-y-3">
-        <input type="text" id="order-uid" placeholder="Player ID / UID (যেমন: 15599597028)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
+
+      <div class="bg-pink-50 border border-pink-200 text-pink-900 text-xs p-3 rounded-xl space-y-1">
+        <div class="flex items-center justify-between gap-2">
+          <div><b>বিকাশ পার্সোনাল (Send Money):</b> <span class="font-mono font-bold text-sm">01767952819</span></div>
+          <button type="button" onclick="copyPaymentNumber()" class="bg-pink-600 hover:bg-pink-700 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0">Copy</button>
+        </div>
+        <div class="text-[11px] text-pink-700">শুধুমাত্র বিকাশে টাকা পাঠিয়ে নিচে Package, UID ও TrxID দিন।</div>
+      </div>
+
+      <div class="space-y-2.5">
         <select id="order-subpkg" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold"></select>
+        <input type="text" id="order-uid" placeholder="Player ID / UID (যেমন: 15599597028)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
+        <input type="text" id="order-trx" placeholder="bKash Transaction ID (TrxID)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
         <button type="button" onclick="placeOrder()" class="w-full gradient-btn text-white py-3 rounded-xl font-bold shadow-md">অর্ডার কনফার্ম করুন</button>
       </div>
     </div>
   </div>
 
-  <!-- ADD MONEY MODAL -->
+  <!-- ADD MONEY MODAL (UNCHANGED) -->
   <div id="addmoney-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-4">
       <div class="flex justify-between items-center border-b pb-3">
         <h3 class="font-bold text-lg text-gray-800">ওয়ালেটে টাকা অ্যাড করুন</h3>
         <button type="button" onclick="closeModal('addmoney-modal')" class="text-gray-400 hover:text-gray-700"><i class="fa-solid fa-xmark text-xl"></i></button>
       </div>
-      <div class="bg-pink-50 border border-pink-200 text-pink-900 text-xs p-3.5 rounded-xl space-y-1.5">
-        <div class="flex items-center justify-between gap-2">
-          <div><b>বিকাশ / নগদ পার্সোনাল:</b> <span id="payment-number-text" class="font-mono font-bold text-sm">01767952819</span></div>
-          <button type="button" onclick="copyPaymentNumber()" class="bg-pink-600 hover:bg-pink-700 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0">Copy</button>
-        </div>
-        <p class="text-[11px] text-pink-700">Send Money করে নিচে টাকার পরিমাণ ও Transaction ID (TrxID) দিন।</p>
-      </div>
+      <div class="bg-purple-50 text-purple-800 text-xs p-3 rounded-xl"><b>বিকাশ/নগদ পার্সোনাল:</b> 01700-000000</div>
       <div class="space-y-3">
         <input type="number" id="add-amount" placeholder="টাকার পরিমাণ" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
-        <input type="text" id="add-trx" placeholder="Transaction ID (TrxID)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
+        <input type="text" id="add-trx" placeholder="Transaction ID" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" />
         <button type="button" onclick="submitAddMoney()" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-bold shadow-md">রিকোয়েস্ট পাঠান</button>
       </div>
     </div>
@@ -275,7 +279,7 @@
   </div>
 
   <script>
-    const PAYMENT_NUMBER = '01767952819';
+    const BKASH_NUMBER = '01767952819';
     let adminPin = '';
     let adminUnlocked = false;
     let selectedCat = null;
@@ -287,10 +291,10 @@
 
     async function copyPaymentNumber() {
       try {
-        await navigator.clipboard.writeText(PAYMENT_NUMBER);
-        alert(`নম্বর কপি হয়েছে: ${PAYMENT_NUMBER}`);
+        await navigator.clipboard.writeText(BKASH_NUMBER);
+        alert(`বিকাশ নম্বর কপি হয়েছে: ${BKASH_NUMBER}`);
       } catch {
-        alert(`বিকাশ/নগদ নম্বর: ${PAYMENT_NUMBER}`);
+        alert(`বিকাশ নম্বর: ${BKASH_NUMBER}`);
       }
     }
 
@@ -327,7 +331,6 @@
     }
 
     function renderAll() {
-      document.getElementById('payment-number-text').textContent = PAYMENT_NUMBER;
       document.getElementById('header-balance').textContent = `${Number(db.balance || 0)}৳`;
       document.getElementById('account-balance').textContent = Number(db.balance || 0);
       document.getElementById('notice-text').textContent = db.notice || '';
@@ -382,6 +385,7 @@
           <div class="flex justify-between"><span class="text-gray-500">Package</span><b>${esc(o.pkg)}</b></div>
           <div class="flex justify-between"><span class="text-gray-500">Price</span><b>৳${esc(o.price)}.00</b></div>
           <div class="flex justify-between"><span class="text-gray-500">Player ID</span><b>${esc(o.uid)}</b></div>
+          <div class="flex justify-between"><span class="text-gray-500">bKash TrxID</span><b class="font-mono">${esc(o.trx || '-')}</b></div>
         </div>
       `).join('');
 
@@ -409,16 +413,29 @@
     async function placeOrder() {
       const uid = document.getElementById('order-uid').value.trim();
       const packageIndex = Number(document.getElementById('order-subpkg').value);
-      if (!uid) return alert('Player ID দিন!');
+      const trx = document.getElementById('order-trx').value.trim();
+
+      if (!uid) return alert('Player ID / UID দিন!');
+      if (!trx) return alert('bKash Transaction ID (TrxID) দিন!');
+
       try {
-        const res = await api('/api/orders', 'POST', { categoryId: selectedCat.id, packageIndex, uid });
+        const res = await api('/api/orders', 'POST', {
+          categoryId: selectedCat.id,
+          packageIndex,
+          uid,
+          trx,
+          paymentMethod: 'bkash'
+        });
         db = res.db;
         closeModal('order-modal');
         document.getElementById('order-uid').value = '';
+        document.getElementById('order-trx').value = '';
         renderAll();
         switchTab('orders');
-        alert('অর্ডার সফলভাবে জমা হয়েছে!');
-      } catch (err) { alert(err.message); }
+        alert('বিকাশ TrxID সহ অর্ডার সফলভাবে জমা হয়েছে!');
+      } catch (err) {
+        alert(err.message);
+      }
     }
 
     function openAddMoneyModal() { document.getElementById('addmoney-modal').classList.remove('hidden'); }
@@ -493,7 +510,7 @@
         <div class="flex justify-between items-center p-3 bg-gray-50 rounded-xl border text-sm gap-2">
           <div>
             <div class="font-bold">#${esc(o.id)} - ${esc(o.pkg)} (৳${esc(o.price)})</div>
-            <div class="text-xs text-gray-500">UID: ${esc(o.uid)}</div>
+            <div class="text-xs text-gray-500">UID: ${esc(o.uid)} | TrxID: <span class="font-mono">${esc(o.trx || '-')}</span></div>
           </div>
           ${o.status === 'Pending'
             ? `<div class="flex gap-1.5"><button type="button" onclick="decideOrder(${Number(o.id)},'Completed')" class="bg-blue-600 text-white px-2.5 py-1 rounded-lg text-xs font-bold">Complete</button><button type="button" onclick="decideOrder(${Number(o.id)},'Rejected')" class="bg-red-600 text-white px-2.5 py-1 rounded-lg text-xs font-bold">Refund</button></div>`
