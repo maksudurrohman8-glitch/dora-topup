@@ -1,4 +1,5 @@
 const express = require('express');
+const fs = require('fs');
 const path = require('path');
 const { Pool } = require('pg');
 
@@ -7,7 +8,15 @@ const PORT = process.env.PORT || 3000;
 const ADMIN_PIN = process.env.ADMIN_PIN || '1234';
 
 app.use(express.json({ limit: '1mb' }));
-app.use(express.static(path.join(__dirname, 'public')));
+
+const candidatePublicDirs = [
+  path.join(__dirname, 'public'),
+  path.join(__dirname, '..', 'public'),
+  __dirname
+];
+
+const publicDir = candidatePublicDirs.find(dir => fs.existsSync(path.join(dir, 'index.html'))) || candidatePublicDirs[0];
+app.use(express.static(publicDir));
 
 // Render PostgreSQL Connection
 const pool = new Pool({
@@ -148,7 +157,6 @@ function isAdmin(req) {
   return typeof headerPin === 'string' && headerPin === ADMIN_PIN;
 }
 
-// Health check for Render
 app.get('/healthz', async (req, res) => {
   try {
     await pool.query('SELECT 1');
@@ -158,7 +166,6 @@ app.get('/healthz', async (req, res) => {
   }
 });
 
-// Public state
 app.get('/api/state', async (req, res) => {
   try {
     const db = await readDb();
@@ -169,7 +176,6 @@ app.get('/api/state', async (req, res) => {
   }
 });
 
-// Place order
 app.post('/api/orders', async (req, res) => {
   try {
     const { categoryId, packageIndex, uid } = req.body || {};
@@ -204,7 +210,6 @@ app.post('/api/orders', async (req, res) => {
   }
 });
 
-// Submit deposit request
 app.post('/api/deposits', async (req, res) => {
   try {
     const { amount, trx } = req.body || {};
@@ -231,7 +236,6 @@ app.post('/api/deposits', async (req, res) => {
   }
 });
 
-// Admin login check
 app.post('/api/admin/login', (req, res) => {
   const { pin } = req.body || {};
   if (typeof pin === 'string' && pin === ADMIN_PIN) {
@@ -240,7 +244,6 @@ app.post('/api/admin/login', (req, res) => {
   return res.status(401).json({ error: 'Invalid PIN' });
 });
 
-// Update notice
 app.post('/api/admin/notice', async (req, res) => {
   if (!isAdmin(req)) return res.status(401).json({ error: 'Unauthorized' });
   try {
@@ -257,7 +260,6 @@ app.post('/api/admin/notice', async (req, res) => {
   }
 });
 
-// Add category or package
 app.post('/api/admin/categories', async (req, res) => {
   if (!isAdmin(req)) return res.status(401).json({ error: 'Unauthorized' });
   try {
@@ -292,7 +294,6 @@ app.post('/api/admin/categories', async (req, res) => {
   }
 });
 
-// Delete category
 app.delete('/api/admin/categories/:id', async (req, res) => {
   if (!isAdmin(req)) return res.status(401).json({ error: 'Unauthorized' });
   try {
@@ -306,7 +307,6 @@ app.delete('/api/admin/categories/:id', async (req, res) => {
   }
 });
 
-// Approve / Reject deposit
 app.post('/api/admin/deposits/:id', async (req, res) => {
   if (!isAdmin(req)) return res.status(401).json({ error: 'Unauthorized' });
   try {
@@ -330,7 +330,6 @@ app.post('/api/admin/deposits/:id', async (req, res) => {
   }
 });
 
-// Complete / Reject order
 app.post('/api/admin/orders/:id', async (req, res) => {
   if (!isAdmin(req)) return res.status(401).json({ error: 'Unauthorized' });
   try {
@@ -354,7 +353,6 @@ app.post('/api/admin/orders/:id', async (req, res) => {
   }
 });
 
-// Add user code
 app.post('/api/admin/codes', async (req, res) => {
   if (!isAdmin(req)) return res.status(401).json({ error: 'Unauthorized' });
   try {
@@ -371,9 +369,12 @@ app.post('/api/admin/codes', async (req, res) => {
   }
 });
 
-// SPA / frontend fallback
-app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+app.use((req, res) => {
+  const indexFile = path.join(publicDir, 'index.html');
+  if (fs.existsSync(indexFile)) {
+    return res.sendFile(indexFile);
+  }
+  return res.status(404).send('public/index.html not found in repository');
 });
 
 initDb()
