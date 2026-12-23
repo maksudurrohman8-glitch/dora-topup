@@ -15,9 +15,11 @@
       --purple-soft: #ede9fe;
       --border: #ddd6fe;
       --green: #16a34a;
+      --green-soft: #dcfce7;
+      --blue: #2563eb;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 90px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 96px; }
 
     /* Top bar */
     .topbar {
@@ -25,7 +27,7 @@
       background: #ffffff; border-bottom: 1px solid var(--border);
       padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; color: var(--purple); }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 18px; color: var(--purple); }
     .brand-mark {
       width: 30px; height: 30px; border-radius: 8px;
       background: linear-gradient(135deg, var(--purple), #a855f7);
@@ -42,27 +44,15 @@
     }
 
     .wrap { max-width: 680px; margin: 0 auto; padding: 14px; }
-
-    /* Friday Offer strip */
-    .offer-card {
-      width: 175px; background: var(--card); border: 1.5px solid var(--border);
-      border-radius: 14px; overflow: hidden; cursor: pointer; box-shadow: 0 4px 14px rgba(109,40,217,0.08);
-    }
-    .offer-banner {
-      height: 92px; padding: 10px; color: #fff; font-weight: 900; font-size: 17px; line-height: 1.1;
-      display: flex; align-items: flex-end;
-      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 55%, #7c2d12 100%);
-    }
-    .offer-label { padding: 8px; text-align: center; font-size: 12px; font-weight: 800; letter-spacing: 0.4px; }
+    .page { display: none; }
+    .page.active { display: block; }
 
     /* Section title */
     .sec-title {
       display: flex; align-items: center; gap: 8px;
-      margin: 18px 0 12px; font-weight: 900; font-size: 18px; color: var(--ink);
+      margin: 12px 0; font-weight: 900; font-size: 19px; color: var(--ink);
     }
-    .sec-title::before {
-      content: ""; width: 4px; height: 20px; border-radius: 4px; background: var(--purple);
-    }
+    .sec-title::before { content: ""; width: 4px; height: 22px; border-radius: 4px; background: var(--purple); }
 
     /* 3-column square TOPUP grid */
     .topup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -70,7 +60,7 @@
       background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
       overflow: hidden; cursor: pointer; transition: 0.15s; box-shadow: 0 4px 12px rgba(109,40,217,0.06);
     }
-    .tile:hover, .tile.active { border-color: var(--purple); transform: translateY(-2px); }
+    .tile:hover { border-color: var(--purple); transform: translateY(-2px); }
     .tile-art {
       aspect-ratio: 1 / 1; padding: 10px; color: #fff; position: relative;
       display: flex; flex-direction: column; justify-content: flex-end;
@@ -86,24 +76,70 @@
     .tile-art b { font-size: 14px; line-height: 1.15; text-shadow: 0 2px 8px rgba(0,0,0,0.45); }
     .tile-foot { padding: 8px 6px; text-align: center; font-size: 11.5px; font-weight: 700; color: #1f2937; background: #fff; }
 
-    /* Recent Orders Live card */
-    .recent-card {
-      margin-top: 18px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px; box-shadow: 0 6px 18px rgba(109,40,217,0.07);
+    /* Cards */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-top: 14px;
+      box-shadow: 0 6px 18px rgba(109,40,217,0.06);
     }
     .recent-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .recent-title { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 16px; }
     .bag-ico { width: 38px; height: 38px; border-radius: 10px; background: #fce7f3; color: #db2777; display: grid; place-items: center; font-weight: 900; }
     .live-dot { color: var(--green); font-size: 12px; font-weight: 800; }
-    .order-item {
+    .order-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 6px; border-top: 1px solid #f1f5f9;
+      padding: 11px 4px; border-top: 1px solid #f1f5f9;
     }
     .order-left { display: flex; align-items: center; gap: 10px; }
-    .initials { width: 36px; height: 36px; border-radius: 999px; background: #fee2e2; color: #dc2626; font-weight: 800; display: grid; place-items: center; font-size: 13px; }
-    .status-pill { background: #dbeafe; color: #1d4ed8; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+    .initials { width: 38px; height: 38px; border-radius: 999px; background: #fee2e2; color: #dc2626; font-weight: 800; display: grid; place-items: center; font-size: 13px; }
+    .done-pill { background: var(--green-soft); color: var(--green); font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px; }
+    .pending-pill { background: #fef3c7; color: #b45309; font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px; }
 
-    /* Drawer / Sheet for Packages & bKash Checkout */
+    /* My Orders detailed card */
+    .order-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; margin: 12px 0; font-size: 13px; }
+    .kv-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; }
+    .kv-row span { color: var(--muted); }
+    .kv-row strong { color: var(--ink); }
+
+    /* Account Profile */
+    .profile-hero {
+      text-align: center; padding: 20px 16px; border-radius: 18px;
+      background: linear-gradient(180deg, #ede9fe 0%, #ffffff 100%);
+      border: 1px solid var(--border);
+    }
+    .profile-avatar {
+      width: 84px; height: 84px; border-radius: 999px; margin: 0 auto 10px;
+      background: linear-gradient(135deg, #111827, #4c1d95); color: #fff;
+      display: grid; place-items: center; font-size: 30px; font-weight: 900; border: 3px solid #fff;
+      box-shadow: 0 8px 20px rgba(109,40,217,0.2);
+    }
+    .verified-badge { display: inline-flex; align-items: center; gap: 5px; background: var(--green-soft); color: var(--green); font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+    .member-pill {
+      margin: 12px auto 0; max-width: 340px; background: #fff; border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px 14px; font-weight: 800; font-size: 13px;
+    }
+    .wallet-box { text-align: left; }
+    .wallet-big { font-size: 32px; font-weight: 900; margin: 8px 0 12px; }
+    .btn-blue-grad {
+      width: 100%; border: none; border-radius: 12px; padding: 13px; color: #fff; font-weight: 800; font-size: 15px; cursor: pointer;
+      background: linear-gradient(90deg, #1e3a8a, #2563eb);
+    }
+    .rank-banner {
+      margin-top: 14px; border-radius: 18px; padding: 20px; color: #fff; text-align: center;
+      background: linear-gradient(135deg, #a16207 0%, #eab308 55%, #713f12 100%);
+    }
+    .stats-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .stat-box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+    .stat-box small { color: var(--muted); font-weight: 800; font-size: 11px; letter-spacing: 0.4px; }
+    .stat-box b { display: block; font-size: 20px; margin-top: 6px; }
+
+    .journey-step { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-radius: 14px; border: 1px solid var(--border); margin-top: 10px; background: #faf5ff; }
+    .journey-step.current { border-color: var(--blue); background: #eff6ff; }
+    .unlocked-pill { background: var(--green-soft); color: var(--green); font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; }
+    .current-pill { background: #dbeafe; color: var(--blue); font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; }
+
+    /* Sheet for Packages & bKash Checkout */
     .sheet-backdrop {
       position: fixed; inset: 0; background: rgba(17,24,39,0.55);
       display: none; align-items: flex-end; justify-content: center; z-index: 60;
@@ -113,33 +149,26 @@
       width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto;
       background: #fff; border-radius: 22px 22px 0 0; padding: 18px; border-top: 3px solid var(--purple);
     }
-    .pkg-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; margin: 12px 0 16px; }
-    .pkg-box {
-      border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; background: #faf5ff;
-    }
+    .pkg-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin: 12px 0; }
+    .pkg-box { border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; background: #faf5ff; }
     .pkg-box.selected { border-color: var(--purple); background: var(--purple-soft); }
-    .pkg-box strong { display: block; font-size: 14px; }
+    .pkg-box strong { display: block; font-size: 13.5px; }
     .pkg-box span { color: var(--purple); font-weight: 900; font-size: 15px; }
 
     label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 10px 0 4px; }
-    input, select {
-      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 14px; background: #fff;
-    }
-    .btn-purple {
-      width: 100%; margin-top: 12px; padding: 12px; border: none; border-radius: 12px;
-      background: var(--purple); color: #fff; font-weight: 800; font-size: 15px; cursor: pointer;
-    }
+    input, select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 14px; background: #fff; }
+    .btn-purple { width: 100%; margin-top: 12px; padding: 12px; border: none; border-radius: 12px; background: var(--purple); color: #fff; font-weight: 800; font-size: 15px; cursor: pointer; }
     .msg { margin-top: 10px; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 700; }
-    .ok { background: #dcfce7; color: #166534; }
+    .ok { background: var(--green-soft); color: #166534; }
     .err { background: #fee2e2; color: #991b1b; }
 
-    /* Floating WhatsApp button */
+    /* Floating WhatsApp */
     .wa-float {
-      position: fixed; right: 16px; bottom: 82px; z-index: 40;
-      width: 54px; height: 54px; border-radius: 999px;
+      position: fixed; right: 16px; bottom: 84px; z-index: 40;
+      width: 56px; height: 56px; border-radius: 999px;
       background: linear-gradient(135deg, #7c3aed, #4f46e5);
-      color: #fff; text-decoration: none; display: grid; place-items: center;
-      box-shadow: 0 10px 24px rgba(79,70,229,0.35); font-weight: 900; font-size: 12px;
+      color: #fff; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px rgba(79,70,229,0.35); font-weight: 900; font-size: 11px;
       border: 3px solid #ddd6fe;
     }
 
@@ -155,16 +184,13 @@
     }
     .nav-item.active { color: var(--purple); }
     .nav-plus {
-      width: 46px; height: 46px; border-radius: 999px; border: none;
+      width: 48px; height: 48px; border-radius: 999px; border: none;
       background: var(--purple); color: #fff; font-size: 26px; font-weight: 700;
       margin: -22px auto 0; box-shadow: 0 8px 18px rgba(109,40,217,0.35); cursor: pointer;
     }
 
     /* Auth Modal */
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(17,24,39,0.6);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 70;
-    }
+    .modal-bg { position: fixed; inset: 0; background: rgba(17,24,39,0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 70; }
     .modal-bg.open { display: flex; }
     .modal-card { width: 100%; max-width: 400px; background: #fff; border-radius: 18px; padding: 18px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
@@ -177,138 +203,197 @@
       <span>DIAMOND SHOP BD</span>
     </div>
     <div class="top-right">
-      <button id="walletBtn" class="wallet-pill" onclick="openSheet('all')">৳0</button>
+      <button id="walletTopBtn" class="wallet-pill" onclick="switchTab('addmoney')">৳0</button>
       <button id="avatarBtn" class="avatar-btn" onclick="openAuth('login')">👤</button>
     </div>
   </header>
 
   <main class="wrap">
-    <!-- Friday Offer Card -->
-    <div class="offer-card" onclick="openSheet('offer')">
-      <div class="offer-banner">শুক্রবার অফার</div>
-      <div class="offer-label">FRIDAY OFFER</div>
-    </div>
-
-    <!-- TOPUP Grid -->
-    <div class="sec-title">TOPUP</div>
-    <section class="topup-grid">
-      <div class="tile" data-cat="diamond" onclick="openSheet('diamond', 'Uid Topup [BD SERVER]')">
-        <div class="tile-art">
-          <span class="tile-tag">BD SERVER</span>
-          <b>ইউ আইডি টপআপ</b>
+    <!-- TAB 1: HOME -->
+    <section id="page-home" class="page active">
+      <div class="sec-title">TOPUP</div>
+      <div class="topup-grid">
+        <div class="tile" onclick="openOrderSheet('diamond', 'Uid Topup [BD SERVER]')">
+          <div class="tile-art"><span class="tile-tag">BD SERVER</span><b>ইউ আইডি টপআপ</b></div>
+          <div class="tile-foot">Uid Topup [BD SERVER]</div>
         </div>
-        <div class="tile-foot">Uid Topup [BD SERVER]</div>
+        <div class="tile" onclick="openOrderSheet('offer', 'Weekly/Monthly')">
+          <div class="tile-art alt1"><span class="tile-tag">OFFER</span><b>উইকলি মান্থলি</b></div>
+          <div class="tile-foot">Weekly/Monthly</div>
+        </div>
+        <div class="tile" onclick="openOrderSheet('offer', 'Like')">
+          <div class="tile-art alt2"><span class="tile-tag">DAILY</span><b>১০০ লাইক প্রতিদিন</b></div>
+          <div class="tile-foot">Like</div>
+        </div>
+        <div class="tile" onclick="openOrderSheet('offer', 'Weekly Lite (BD Server)')">
+          <div class="tile-art alt2"><span class="tile-tag">LITE</span><b>উইকলি লাইট</b></div>
+          <div class="tile-foot">Weekly Lite (BD Server)</div>
+        </div>
+        <div class="tile" onclick="openOrderSheet('diamond', 'Indonesia Server (UID)')">
+          <div class="tile-art"><span class="tile-tag">ID SERVER</span><b>ইন্দোনেশিয়া টপ-আপ</b></div>
+          <div class="tile-foot">Indonesia Server (UID)</div>
+        </div>
+        <div class="tile" onclick="openOrderSheet('offer', 'LEVEL UP PASS')">
+          <div class="tile-art alt1"><span class="tile-tag">PASS</span><b>লেভেল আপ PASS</b></div>
+          <div class="tile-foot">LEVEL UP PASS</div>
+        </div>
       </div>
 
-      <div class="tile" data-cat="offer" onclick="openSheet('offer', 'Weekly/Monthly')">
-        <div class="tile-art alt1">
-          <span class="tile-tag">OFFER</span>
-          <b>উইকলি মান্থলি</b>
+      <div class="card">
+        <div class="recent-head">
+          <div class="recent-title">
+            <div class="bag-ico">🛍</div>
+            <div>
+              <div>Recent Orders</div>
+              <div class="live-dot">● Live</div>
+            </div>
+          </div>
+          <button class="avatar-btn" style="width:34px;height:34px;border:none;" onclick="loadPackages()">↻</button>
         </div>
-        <div class="tile-foot">Weekly/Monthly</div>
-      </div>
-
-      <div class="tile" data-cat="offer" onclick="openSheet('offer', 'Like')">
-        <div class="tile-art alt2">
-          <span class="tile-tag">DAILY</span>
-          <b>১০০ লাইক প্রতিদিন</b>
+        <div id="recentOrdersFeed">
+          <div class="order-row">
+            <div class="order-left">
+              <div class="initials">DS</div>
+              <div>
+                <div style="font-weight:800;font-size:14px;">Weekly Offer</div>
+                <div style="font-size:12px;color:var(--muted);">bKash • ৳155</div>
+              </div>
+            </div>
+            <span class="done-pill">✓ Done</span>
+          </div>
         </div>
-        <div class="tile-foot">Like</div>
-      </div>
-
-      <div class="tile" data-cat="offer" onclick="openSheet('offer', 'Weekly Lite (BD Server)')">
-        <div class="tile-art alt2">
-          <span class="tile-tag">LITE</span>
-          <b>উইকলি লাইট</b>
-        </div>
-        <div class="tile-foot">Weekly Lite (BD Server)</div>
-      </div>
-
-      <div class="tile" data-cat="diamond" onclick="openSheet('diamond', 'Indonesia Server (UID)')">
-        <div class="tile-art">
-          <span class="tile-tag">ID SERVER</span>
-          <b>ইন্দোনেশিয়া টপ-আপ</b>
-        </div>
-        <div class="tile-foot">Indonesia Server (UID)</div>
-      </div>
-
-      <div class="tile" data-cat="offer" onclick="openSheet('offer', 'LEVEL UP PASS')">
-        <div class="tile-art alt1">
-          <span class="tile-tag">PASS</span>
-          <b>লেভেল আপ PASS</b>
-        </div>
-        <div class="tile-foot">LEVEL UP PASS</div>
       </div>
     </section>
 
-    <!-- Recent Orders Live -->
-    <section class="recent-card">
-      <div class="recent-head">
-        <div class="recent-title">
-          <div class="bag-ico">🛍</div>
-          <div>
-            <div>Recent Orders</div>
-            <div class="live-dot">● Live</div>
+    <!-- TAB 2: MY ORDERS -->
+    <section id="page-orders" class="page">
+      <div class="sec-title">My Orders</div>
+      <div id="myOrdersList">
+        <div class="card">
+          <div class="order-card-head">
+            <strong style="font-size:18px;">Order #Demo</strong>
+            <span class="done-pill">✓ Completed</span>
           </div>
+          <div class="meta-grid">
+            <div><small style="color:var(--muted);">Order Date</small><div style="font-weight:700;">Live BD Queue</div></div>
+            <div><small style="color:var(--muted);">Payment</small><div style="font-weight:700;">bKash</div></div>
+          </div>
+          <div class="kv-row"><span>Package</span><strong>Weekly Membership Offer</strong></div>
+          <div class="kv-row"><span>Total Price</span><strong>৳155.00</strong></div>
+          <div class="kv-row"><span>Player ID</span><strong>নতুন অর্ডার করলে এখানে দেখাবে</strong></div>
         </div>
-        <button class="avatar-btn" style="width:34px;height:34px;border:none;" onclick="loadPackages()">↻</button>
       </div>
-      <div id="recentOrdersList">
-        <div class="order-item">
-          <div class="order-left">
-            <div class="initials">DS</div>
-            <div>
-              <div style="font-weight:800;font-size:13px;">BD Server Top-Up</div>
-              <div style="font-size:11px;color:var(--muted);">bKash • Instant Queue</div>
-            </div>
-          </div>
-          <span class="status-pill">Live</span>
+    </section>
+
+    <!-- TAB 3: ADD MONEY (bKash) -->
+    <section id="page-addmoney" class="page">
+      <div class="sec-title">Add Money (bKash)</div>
+      <div class="card">
+        <div class="kv-row"><span>বর্তমান ওয়ালেট ব্যালেন্স</span><strong id="addMoneyBal">৳0.00</strong></div>
+        <div class="kv-row"><span>WhatsApp Support</span><strong>+971 0552793419</strong></div>
+        <label for="addAmount">টাকার পরিমাণ (BDT)</label>
+        <input id="addAmount" type="number" placeholder="যেমন: 500" />
+        <label for="addMethod">পেমেন্ট মেথড</label>
+        <select id="addMethod"><option value="bKash" selected>bKash</option></select>
+        <label for="addTrx">bKash Transaction ID (TrxID)</label>
+        <input id="addTrx" type="text" placeholder="bKash TrxID লিখুন" />
+        <button class="btn-blue-grad" style="margin-top:14px;" onclick="requestAddMoney()">bKash Add Money রিকোয়েস্ট পাঠান</button>
+        <div id="addMoneyMsg"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MY CODES -->
+    <section id="page-codes" class="page">
+      <div class="sec-title">My Codes</div>
+      <div class="card" id="myCodesList">
+        <div style="font-weight:800;margin-bottom:6px;">অর্ডার ও ভাউচার রেকর্ড</div>
+        <div style="font-size:13px;color:var(--muted);">আপনার করা অর্ডারগুলোর TrxID ও রেফারেন্স কোড এখানে জমা হবে।</div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MY ACCOUNT -->
+    <section id="page-account" class="page">
+      <div class="profile-hero">
+        <div id="accAvatar" class="profile-avatar">D</div>
+        <h2 id="accName" style="margin:0 0 6px;">Guest User</h2>
+        <div class="verified-badge">● Verified</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px;">
+          Support PIN: <strong>384651</strong> • WhatsApp: <strong>+971 0552793419</strong>
+        </div>
+        <div class="member-pill">🏆 Gold Member — Level 3 / Current Rank</div>
+      </div>
+
+      <div class="card wallet-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="color:var(--muted);font-weight:700;">Wallet Balance</span>
+          <button class="avatar-btn" style="width:32px;height:32px;border:none;" onclick="loadMe()">↻</button>
+        </div>
+        <div id="accBalance" class="wallet-big">Tk 0</div>
+        <button class="btn-blue-grad" onclick="switchTab('addmoney')">Add Money</button>
+      </div>
+
+      <div class="rank-banner">
+        <div style="font-size:12px;letter-spacing:1px;opacity:0.9;">CURRENT RANK</div>
+        <div style="font-size:28px;font-weight:900;margin:4px 0;">Gold</div>
+        <div style="font-size:13px;opacity:0.95;">Diamond Shop BD Member Tier</div>
+      </div>
+
+      <div class="stats-2x2">
+        <div class="stat-box"><small>ORDERS</small><b id="statOrders">0</b></div>
+        <div class="stat-box"><small>TOTAL SPEND</small><b id="statSpend">0 Tk</b></div>
+        <div class="stat-box"><small>WEEKLY SPEND</small><b id="statWeekly">0 Tk</b></div>
+        <div class="stat-box"><small>RANK</small><b>Gold</b></div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:12px;font-weight:900;color:var(--purple);letter-spacing:0.5px;">RANK JOURNEY</div>
+        <h3 style="margin:4px 0 10px;">Your Path</h3>
+        <div class="journey-step"><div><strong>Bronze</strong><div style="font-size:12px;color:var(--muted);">0 - 100 Tk</div></div><span class="unlocked-pill">✓ Unlocked</span></div>
+        <div class="journey-step"><div><strong>Silver</strong><div style="font-size:12px;color:var(--muted);">101 - 1,000 Tk</div></div><span class="unlocked-pill">✓ Unlocked</span></div>
+        <div class="journey-step current"><div><strong>Gold</strong><div style="font-size:12px;color:var(--muted);">1,001 - 5,000 Tk</div></div><span class="current-pill">✓ Current</span></div>
+        <div style="margin-top:12px;display:flex;gap:8px;">
+          <button class="btn-purple" onclick="openAuth('login')">Login / Register</button>
+          <button class="btn-purple" style="background:#fee2e2;color:#991b1b;" onclick="logout()">Logout</button>
         </div>
       </div>
     </section>
   </main>
 
   <!-- Floating WhatsApp -->
-  <a class="wa-float" href="https://wa.me/9710552793419" target="_blank" rel="noopener" title="+971 0552793419">WA</a>
+  <a class="wa-float" href="https://wa.me/9710552793419" target="_blank" rel="noopener" title="+971 0552793419">
+    <span>🎧</span>
+    <span>WA</span>
+  </a>
 
   <!-- Bottom Navigation -->
   <nav class="bottom-nav">
-    <button class="nav-item active" onclick="closeSheet()">🏠<span>Home</span></button>
-    <button class="nav-item" onclick="openSheet('all')">🛍<span>My Orders</span></button>
-    <button class="nav-plus" onclick="openSheet('offer')" title="Quick Order">+</button>
-    <button class="nav-item" onclick="openSheet('offer')">🎟<span>My Codes</span></button>
-    <button class="nav-item" onclick="openAuth('login')">👤<span id="navAccountLabel">Account</span></button>
+    <button id="nav-home" class="nav-item active" onclick="switchTab('home')">🏠<span>Home</span></button>
+    <button id="nav-orders" class="nav-item" onclick="switchTab('orders')">🛍<span>My Orders</span></button>
+    <button class="nav-plus" onclick="switchTab('addmoney')" title="Add Money">+</button>
+    <button id="nav-codes" class="nav-item" onclick="switchTab('codes')">🎟<span>My Codes</span></button>
+    <button id="nav-account" class="nav-item" onclick="switchTab('account')">👤<span>My Account</span></button>
   </nav>
 
-  <!-- Package & bKash Order Sheet -->
+  <!-- Order Sheet -->
   <div id="orderSheet" class="sheet-backdrop" onclick="if(event.target===this)closeSheet()">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h3 id="sheetTitle" style="margin:0;color:var(--purple);">ডায়মন্ডের অফার ও প্যাকেজ</h3>
         <button onclick="closeSheet()" style="border:none;background:var(--purple-soft);color:var(--purple);font-weight:800;border-radius:8px;padding:6px 10px;cursor:pointer;">✕</button>
       </div>
-
       <div id="pkgList" class="pkg-list"></div>
-
       <label for="pkgSelect">নির্বাচিত প্যাকেজ</label>
       <select id="pkgSelect" onchange="updateTotal()"></select>
-
       <label for="orderUid">Player UID</label>
       <input id="orderUid" type="text" placeholder="যেমন: 1234567890" />
-
       <label for="paymentMethod">পেমেন্ট মেথড</label>
-      <select id="paymentMethod">
-        <option value="bKash" selected>bKash</option>
-      </select>
-
+      <select id="paymentMethod"><option value="bKash" selected>bKash</option></select>
       <label for="trxId">bKash Transaction ID (TrxID)</label>
       <input id="trxId" type="text" placeholder="bKash TrxID লিখুন" />
-
       <div style="display:flex;justify-content:space-between;margin-top:12px;font-weight:800;">
         <span>মোট পরিশোধ</span>
         <span id="totalAmt" style="color:var(--purple);">৳0</span>
       </div>
-
       <button class="btn-purple" onclick="submitOrder()">bKash দিয়ে অর্ডার করুন</button>
       <div id="orderMsg"></div>
     </div>
@@ -318,48 +403,54 @@
   <div id="authModal" class="modal-bg" onclick="if(event.target===this)closeAuth()">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 id="authTitle" style="margin:0;color:var(--purple);">লগইন / রেজিস্টার</h3>
+        <h3 style="margin:0;color:var(--purple);">লগইন / রেজিস্টার</h3>
         <button onclick="closeAuth()" style="border:none;background:var(--purple-soft);color:var(--purple);font-weight:800;border-radius:8px;padding:5px 9px;cursor:pointer;">✕</button>
       </div>
       <div id="regFields" style="display:none;">
-        <label>নাম</label>
-        <input id="authName" type="text" placeholder="আপনার নাম" />
-        <label>মোবাইল</label>
-        <input id="authPhone" type="text" placeholder="01XXXXXXXXX" />
+        <label>নাম</label><input id="authName" type="text" placeholder="আপনার নাম" />
+        <label>মোবাইল</label><input id="authPhone" type="text" placeholder="01XXXXXXXXX" />
       </div>
-      <label>ইমেইল</label>
-      <input id="authEmail" type="email" placeholder="example@gmail.com" />
-      <label>পাসওয়ার্ড</label>
-      <input id="authPass" type="password" placeholder="পাসওয়ার্ড" />
+      <label>ইমেইল</label><input id="authEmail" type="email" placeholder="example@gmail.com" />
+      <label>পাসওয়ার্ড</label><input id="authPass" type="password" placeholder="পাসওয়ার্ড" />
       <div class="row-2">
         <button class="btn-purple" onclick="doAuth('login')">Login</button>
         <button class="btn-purple" style="background:var(--green);" onclick="doAuth('register')">Register</button>
       </div>
-      <button id="logoutBtn" onclick="logout()" style="display:none;width:100%;margin-top:8px;padding:9px;border:none;border-radius:10px;background:#fee2e2;color:#991b1b;font-weight:800;cursor:pointer;">Logout</button>
       <div id="authMsg"></div>
     </div>
   </div>
 
   <script>
     const TOKEN_KEY = 'diamond_user_token';
+    const ORDERS_KEY = 'diamond_my_orders';
     let packages = [];
     let currentUser = null;
-    let activeCat = 'all';
+    let myOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+
+    function switchTab(tab) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById(`page-${tab}`)?.classList.add('active');
+      document.getElementById(`nav-${tab}`)?.classList.add('active');
+      renderOrdersUI();
+    }
 
     function openAuth(mode) {
-      const isReg = mode === 'register';
-      document.getElementById('regFields').style.display = isReg ? 'block' : 'none';
-      document.getElementById('logoutBtn').style.display = currentUser ? 'block' : 'none';
+      document.getElementById('regFields').style.display = mode === 'register' ? 'block' : 'none';
       document.getElementById('authMsg').innerHTML = '';
       document.getElementById('authModal').classList.add('open');
     }
     function closeAuth() { document.getElementById('authModal').classList.remove('open'); }
+    function closeSheet() { document.getElementById('orderSheet').classList.remove('open'); }
 
     function setUser(user) {
       currentUser = user;
-      const bal = Number(user?.balance || 0).toFixed(0);
-      document.getElementById('walletBtn').textContent = `৳${bal}`;
-      document.getElementById('navAccountLabel').textContent = user ? (user.name || 'Account') : 'Account';
+      const bal = Number(user?.balance || 0);
+      document.getElementById('walletTopBtn').textContent = `৳${bal.toFixed(0)}`;
+      document.getElementById('addMoneyBal').textContent = `৳${bal.toFixed(2)}`;
+      document.getElementById('accBalance').textContent = `Tk ${bal.toFixed(0)}`;
+      document.getElementById('accName').textContent = user ? (user.name || user.email) : 'Guest User';
+      document.getElementById('accAvatar').textContent = user ? (user.name?.[0] || 'D').toUpperCase() : 'D';
       document.getElementById('avatarBtn').textContent = user ? (user.name?.[0] || 'U').toUpperCase() : '👤';
     }
 
@@ -386,9 +477,7 @@
       const email = document.getElementById('authEmail').value.trim();
       const password = document.getElementById('authPass').value;
       const msg = document.getElementById('authMsg');
-      if (mode === 'register' && document.getElementById('regFields').style.display === 'none') {
-        return openAuth('register');
-      }
+      if (mode === 'register' && document.getElementById('regFields').style.display === 'none') return openAuth('register');
       try {
         const res = await fetch(`/api/auth/${mode}`, {
           method: 'POST',
@@ -401,9 +490,7 @@
         setUser(data.user);
         msg.innerHTML = `<div class="msg ok">সফল!</div>`;
         setTimeout(closeAuth, 500);
-      } catch {
-        msg.innerHTML = `<div class="msg err">সার্ভার এরর</div>`;
-      }
+      } catch { msg.innerHTML = `<div class="msg err">সার্ভার এরর</div>`; }
     }
 
     async function loadPackages() {
@@ -414,35 +501,28 @@
       } catch { packages = []; }
     }
 
-    function openSheet(cat, title) {
-      activeCat = cat;
+    function openOrderSheet(cat, title) {
       document.getElementById('sheetTitle').textContent = title || 'ডায়মন্ডের অফার ও প্যাকেজ';
       document.getElementById('orderMsg').innerHTML = '';
-
       const filtered = packages.filter(p => cat === 'offer' ? p.is_offer : cat === 'diamond' ? !p.is_offer : true);
       const list = filtered.length ? filtered : packages;
 
       const sel = document.getElementById('pkgSelect');
       sel.innerHTML = list.map(p => `<option value="${p.id}">${p.title} — ৳${Number(p.price)}</option>`).join('');
-
-      document.getElementById('pkgList').innerHTML = list.map((p, idx) => `
-        <div class="pkg-box ${idx === 0 ? 'selected' : ''}" onclick="pickPkg(${p.id}, this)">
-          <strong>${p.title}</strong>
-          <span>৳${Number(p.price)}</span>
+      document.getElementById('pkgList').innerHTML = list.map((p, i) => `
+        <div class="pkg-box ${i === 0 ? 'selected' : ''}" onclick="pickPkg(${p.id}, this)">
+          <strong>${p.title}</strong><span>৳${Number(p.price)}</span>
         </div>
       `).join('');
-
       if (list[0]) sel.value = String(list[0].id);
       updateTotal();
       document.getElementById('orderSheet').classList.add('open');
     }
 
-    function closeSheet() { document.getElementById('orderSheet').classList.remove('open'); }
-
     function pickPkg(id, el) {
       document.getElementById('pkgSelect').value = String(id);
       document.querySelectorAll('.pkg-box').forEach(b => b.classList.remove('selected'));
-      if (el) el.classList.add('selected');
+      el?.classList.add('selected');
       updateTotal();
     }
 
@@ -450,6 +530,52 @@
       const id = document.getElementById('pkgSelect').value;
       const pkg = packages.find(p => String(p.id) === String(id));
       document.getElementById('totalAmt').textContent = `৳${pkg ? Number(pkg.price) : 0}`;
+    }
+
+    function renderOrdersUI() {
+      const feed = document.getElementById('recentOrdersFeed');
+      const listEl = document.getElementById('myOrdersList');
+      const codesEl = document.getElementById('myCodesList');
+
+      if (myOrders.length) {
+        feed.innerHTML = myOrders.slice(0, 6).map(o => `
+          <div class="order-row">
+            <div class="order-left">
+              <div class="initials">${(currentUser?.name || 'BD').slice(0,2).toUpperCase()}</div>
+              <div>
+                <div style="font-weight:800;font-size:14px;">${o.package}</div>
+                <div style="font-size:12px;color:var(--muted);">UID ${o.uid} • ৳${Number(o.amount)}</div>
+              </div>
+            </div>
+            <span class="pending-pill">Pending</span>
+          </div>
+        `).join('');
+
+        listEl.innerHTML = myOrders.map(o => `
+          <div class="card">
+            <div class="order-card-head"><strong style="font-size:18px;">Order #${o.id}</strong><span class="pending-pill">Pending</span></div>
+            <div class="meta-grid">
+              <div><small style="color:var(--muted);">Order Date</small><div style="font-weight:700;">${o.date}</div></div>
+              <div><small style="color:var(--muted);">Payment</small><div style="font-weight:700;">bKash</div></div>
+            </div>
+            <div class="kv-row"><span>Package</span><strong>${o.package}</strong></div>
+            <div class="kv-row"><span>Total Price</span><strong>৳${Number(o.amount).toFixed(2)}</strong></div>
+            <div class="kv-row"><span>Player ID</span><strong>${o.uid}</strong></div>
+          </div>
+        `).join('');
+
+        codesEl.innerHTML = myOrders.map(o => `
+          <div class="order-row">
+            <div><strong>${o.package}</strong><div style="font-size:12px;color:var(--muted);">TrxID: ${o.trx_id || 'N/A'}</div></div>
+            <span class="done-pill">bKash</span>
+          </div>
+        `).join('');
+      }
+
+      const totalSpend = myOrders.reduce((s, o) => s + Number(o.amount || 0), 0);
+      document.getElementById('statOrders').textContent = String(myOrders.length);
+      document.getElementById('statSpend').textContent = `${totalSpend.toFixed(0)} Tk`;
+      document.getElementById('statWeekly').textContent = `${totalSpend.toFixed(0)} Tk`;
     }
 
     async function submitOrder() {
@@ -467,19 +593,33 @@
         });
         const data = await res.json();
         if (!res.ok) return msg.innerHTML = `<div class="msg err">${data.error || 'অর্ডার হয়নি'}</div>`;
+
+        myOrders.unshift({
+          id: data.order.id,
+          package: data.order.package,
+          amount: data.order.amount,
+          uid: data.order.uid,
+          trx_id,
+          date: new Date().toLocaleString('en-GB')
+        });
+        localStorage.setItem(ORDERS_KEY, JSON.stringify(myOrders.slice(0, 30)));
+        renderOrdersUI();
         msg.innerHTML = `<div class="msg ok">অর্ডার #${data.order.id} জমা হয়েছে (bKash • Pending)</div>`;
-        const row = document.createElement('div');
-        row.className = 'order-item';
-        row.innerHTML = `<div class="order-left"><div class="initials">BD</div><div><div style="font-weight:800;font-size:13px;">${data.order.package}</div><div style="font-size:11px;color:var(--muted);">UID ${data.order.uid} • ৳${Number(data.order.amount)}</div></div></div><span class="status-pill">Pending</span>`;
-        document.getElementById('recentOrdersList').prepend(row);
         document.getElementById('trxId').value = '';
-      } catch {
-        msg.innerHTML = `<div class="msg err">সার্ভার এরর</div>`;
-      }
+      } catch { msg.innerHTML = `<div class="msg err">সার্ভার এরর</div>`; }
+    }
+
+    function requestAddMoney() {
+      const amount = document.getElementById('addAmount').value.trim();
+      const trx = document.getElementById('addTrx').value.trim();
+      const msg = document.getElementById('addMoneyMsg');
+      if (!amount || !trx) return msg.innerHTML = `<div class="msg err">পরিমাণ ও bKash TrxID দিন</div>`;
+      msg.innerHTML = `<div class="msg ok">bKash Add Money রিকোয়েস্ট (৳${amount}, TrxID: ${trx}) নোট করা হয়েছে। ভেরিফিকেশনের জন্য WhatsApp (+971 0552793419)-এ জানাতে পারেন।</div>`;
     }
 
     loadMe();
     loadPackages();
+    renderOrdersUI();
   </script>
 </body>
 </html>
