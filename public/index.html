@@ -3,198 +3,463 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Diamond Shop BD</title>
+  <title>Diamond Shop BD — Gaming Top-Up Store</title>
   <style>
+    :root {
+      --bg: #070d1a;
+      --panel: #0f172a;
+      --panel-2: #162036;
+      --border: #24324d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+    }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #0b1120; color: #f8fafc; }
-    header { background: #111827; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #1f2937; }
-    .brand { font-size: 20px; font-weight: 700; color: #38bdf8; }
-    .container { max-width: 1040px; margin: 20px auto; padding: 0 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-    .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 16px; }
-    .badge { display: inline-block; background: #f59e0b; color: #111827; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; }
-    .price { font-size: 18px; font-weight: 700; color: #4ade80; margin: 8px 0; }
-    input, select, button { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #374151; font-size: 14px; margin-bottom: 10px; }
-    input, select { background: #0b1120; color: #f8fafc; }
-    button { background: #0284c7; color: #fff; border: none; font-weight: 600; cursor: pointer; }
-    button:hover { background: #0369a1; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 720px) { .row { grid-template-columns: 1fr; } }
-    .msg { padding: 10px; border-radius: 8px; margin-top: 8px; font-size: 14px; }
-    .ok { background: #052e16; color: #86efac; }
-    .err { background: #450a0a; color: #fca5a5; }
-    .pill { background: #1f2937; padding: 6px 12px; border-radius: 8px; font-size: 13px; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    /* Header */
+    .nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; color: var(--accent); }
+    .brand span.tag { font-size: 11px; color: #070d1a; background: var(--gold); padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .chip { background: var(--panel-2); border: 1px solid var(--border); padding: 7px 12px; border-radius: 10px; font-size: 13px; }
+    .btn {
+      border: none; border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: 13px;
+      cursor: pointer; color: #fff; background: #0284c7; transition: 0.15s;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn.green { background: #16a34a; }
+    .btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn.whatsapp { background: #15803d; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 18px 16px 52px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f2942 0%, #111827 55%, #1e1b4b 100%);
+      border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 22px; }
+    .hero p { margin: 0; color: var(--muted); font-size: 14px; }
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+    .stat { background: rgba(7, 13, 26, 0.65); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; min-width: 125px; }
+    .stat b { display: block; font-size: 15px; color: var(--accent); }
+    .stat small { color: var(--muted); font-size: 12px; }
+
+    /* Step 1: Order Package Cards */
+    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 22px 0 12px; flex-wrap: wrap; }
+    .section-head h2 { margin: 0; font-size: 18px; }
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .cat-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+      cursor: pointer; transition: 0.15s; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .cat-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .cat-card.active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); background: var(--panel-2); }
+    .cat-badge { display: inline-block; width: fit-content; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(56,189,248,0.16); color: var(--accent); }
+    .cat-title { font-size: 18px; font-weight: 800; margin: 4px 0; }
+    .cat-desc { font-size: 13px; color: var(--muted); }
+    .cat-cta { font-size: 13px; font-weight: 700; color: var(--accent-2); }
+
+    /* Step 2: Offers & Checkout */
+    .offers-section { display: none; margin-top: 22px; }
+    .offers-section.open { display: block; }
+    .layout { display: grid; grid-template-columns: 1.65fr 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px; }
+    .pkg-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px; cursor: pointer;
+    }
+    .pkg-card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--panel-2); }
+    .badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(245, 158, 11, 0.18); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .pkg-game { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .pkg-title { font-size: 15px; font-weight: 700; margin: 2px 0; }
+    .pkg-price { font-size: 18px; font-weight: 800; color: var(--accent-2); }
+
+    .panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+      position: sticky; top: 74px;
+    }
+    .panel h3 { margin: 0 0 12px; font-size: 17px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 5px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 14px;
+    }
+    .summary {
+      background: var(--panel-2); border: 1px dashed var(--border); border-radius: 12px;
+      padding: 12px; margin-top: 12px; font-size: 13px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .msg { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; }
+    .ok { background: rgba(34, 197, 94, 0.15); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .err { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+    /* Auth Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 420px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">Diamond Shop BD</div>
-    <div id="userBar" class="pill">লগইন করা হয়নি</div>
+  <header class="nav">
+    <div class="brand">
+      <span>Diamond Shop BD</span>
+      <span class="tag">INSTANT TOP-UP</span>
+    </div>
+    <div class="nav-actions">
+      <div id="walletChip" class="chip">Wallet: ৳0.00</div>
+      <div id="authChip" class="chip">Guest</div>
+      <button id="authOpenBtn" class="btn" onclick="openAuthModal('login')">Login / Register</button>
+      <button id="logoutBtn" class="btn ghost" style="display:none;" onclick="logoutUser()">Logout</button>
+      <a class="btn whatsapp" href="https://wa.me/9710552793419" target="_blank" rel="noopener">WhatsApp: +971 0552793419</a>
+    </div>
   </header>
 
-  <div class="container">
-    <div class="row">
-      <div class="card">
-        <h3>গ্রাহক লগইন / রেজিস্টার</h3>
-        <input type="text" id="authName" placeholder="নাম (শুধু রেজিস্ট্রেশনের জন্য)" />
-        <input type="email" id="authEmail" placeholder="ইমেইল" />
-        <input type="text" id="authPhone" placeholder="মোবাইল নম্বর (ঐচ্ছিক)" />
-        <input type="password" id="authPassword" placeholder="পাসওয়ার্ড" />
-        <div style="display:flex; gap:8px;">
-          <button onclick="loginUser()">Login</button>
-          <button onclick="registerUser()" style="background:#16a34a;">Register</button>
-        </div>
-        <div id="authMsg"></div>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Diamond Shop BD</h1>
+        <p>প্রথমে নিচের <strong>অর্ডার প্যাকেজ</strong> কার্ডে ট্যাপ করুন—তারপর ডায়মন্ডের অফার ও প্যাকেজ খুলে যাবে।</p>
       </div>
+      <div class="stats">
+        <div class="stat"><b>24/7</b><small>সাপোর্ট চালু</small></div>
+        <div class="stat"><b>+971 0552793419</b><small>WhatsApp হেল্পলাইন</small></div>
+      </div>
+    </section>
 
-      <div class="card">
-        <h3>অর্ডার করুন</h3>
-        <select id="pkgSelect"></select>
-        <input type="text" id="orderUid" placeholder="Player UID" />
-        <select id="paymentMethod">
-          <option value="bKash">bKash</option>
-          <option value="Nagad">Nagad</option>
-          <option value="Rocket">Rocket</option>
-        </select>
-        <input type="text" id="trxId" placeholder="Transaction ID (TrxID)" />
-        <button onclick="placeOrder()" style="background:#0ea5e9;">Submit Order</button>
-        <div id="orderMsg"></div>
-      </div>
+    <!-- ধাপ ১: প্রথমে শুধু অর্ডার প্যাকেজ কার্ড -->
+    <div class="section-head">
+      <h2>অর্ডার প্যাকেজ</h2>
+      <span style="font-size:13px; color:var(--muted);">যেকোনো প্যাকেজে ট্যাপ করে অফার দেখুন</span>
     </div>
 
-    <h2 style="margin-top:28px;">অফার ও প্যাকেজসমূহ</h2>
-    <div id="packagesGrid" class="grid"></div>
+    <section class="cat-grid">
+      <div id="cat-offer" class="cat-card" onclick="openPackageCategory('offer')">
+        <div>
+          <span class="cat-badge">SPECIAL OFFERS</span>
+          <div class="cat-title">ডায়মন্ডের অফার প্যাকেজ</div>
+          <div class="cat-desc">Weekly, Monthly ও ডিসকাউন্টেড অফারসমূহ দেখতে ট্যাপ করুন।</div>
+        </div>
+        <div class="cat-cta">অফার দেখতে ট্যাপ করুন →</div>
+      </div>
+
+      <div id="cat-diamond" class="cat-card" onclick="openPackageCategory('diamond')">
+        <div>
+          <span class="cat-badge">UID TOP-UP</span>
+          <div class="cat-title">রেগুলার ডায়মন্ড প্যাকেজ</div>
+          <div class="cat-desc">115, 240, 610, 1240 সহ সব ডায়মন্ড প্যাকেজ দেখুন।</div>
+        </div>
+        <div class="cat-cta">প্যাকেজ দেখতে ট্যাপ করুন →</div>
+      </div>
+
+      <div id="cat-all" class="cat-card" onclick="openPackageCategory('all')">
+        <div>
+          <span class="cat-badge">ALL ITEMS</span>
+          <div class="cat-title">সব অর্ডার প্যাকেজ</div>
+          <div class="cat-desc">সব অফার ও ডায়মন্ড প্যাকেজ একসাথে দেখতে ট্যাপ করুন।</div>
+        </div>
+        <div class="cat-cta">সব দেখুন →</div>
+      </div>
+    </section>
+
+    <!-- ধাপ ২: ট্যাপ করার পর ডায়মন্ডের অফার ও অর্ডার চেকআউট -->
+    <section id="offersSection" class="offers-section">
+      <div class="section-head">
+        <h2 id="offersHeading">ডায়মন্ডের অফারসমূহ</h2>
+        <button class="btn ghost" onclick="hideOffersSection()">← প্যাকেজ লিস্টে ফিরুন</button>
+      </div>
+
+      <div class="layout">
+        <div>
+          <div id="packagesGrid" class="grid"></div>
+        </div>
+
+        <aside class="panel">
+          <h3>অর্ডার চেকআউট</h3>
+          <label for="pkgSelect">নির্বাচিত অফার / প্যাকেজ</label>
+          <select id="pkgSelect" onchange="syncSelectedCard()"></select>
+
+          <label for="orderUid">Player UID</label>
+          <input type="text" id="orderUid" placeholder="যেমন: 1234567890" />
+
+          <label for="paymentMethod">পেমেন্ট মেথড</label>
+          <select id="paymentMethod">
+            <option value="bKash" selected>bKash</option>
+          </select>
+
+          <label for="trxId">bKash Transaction ID (TrxID)</label>
+          <input type="text" id="trxId" placeholder="bKash পেমেন্টের TrxID লিখুন" />
+
+          <div class="summary">
+            <span>মোট পরিশোধ</span>
+            <strong id="totalPrice" style="font-size:18px; color:var(--accent-2);">৳0</strong>
+          </div>
+
+          <button class="btn green" style="width:100%; margin-top:12px; padding:12px;" onclick="placeOrder()">অর্ডার কনফার্ম করুন</button>
+          <div id="orderMsg"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Login / Register Modal -->
+  <div id="authModal" class="modal-backdrop" onclick="if(event.target===this)closeAuthModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle" style="margin:0;">গ্রাহক লগইন</h3>
+        <button class="btn ghost" onclick="closeAuthModal()">✕</button>
+      </div>
+      <div id="nameGroup" style="display:none;">
+        <label for="authName">আপনার নাম</label>
+        <input type="text" id="authName" placeholder="নাম লিখুন" />
+      </div>
+      <label for="authEmail">ইমেইল</label>
+      <input type="email" id="authEmail" placeholder="example@gmail.com" />
+      <div id="phoneGroup" style="display:none;">
+        <label for="authPhone">মোবাইল নম্বর</label>
+        <input type="text" id="authPhone" placeholder="01XXXXXXXXX" />
+      </div>
+      <label for="authPassword">পাসওয়ার্ড</label>
+      <input type="password" id="authPassword" placeholder="পাসওয়ার্ড লিখুন" />
+
+      <div class="row-2">
+        <button class="btn" onclick="submitAuth('login')">Login</button>
+        <button class="btn green" onclick="submitAuth('register')">Register</button>
+      </div>
+      <div id="authMsg"></div>
+    </div>
   </div>
 
   <script>
     const TOKEN_KEY = 'diamond_user_token';
-    let packagesData = [];
+    let allPackages = [];
+    let currentCategory = null;
+    let currentUser = null;
 
-    function setUserBar(user) {
-      const bar = document.getElementById('userBar');
+    function openAuthModal(mode = 'login') {
+      const isReg = mode === 'register';
+      document.getElementById('modalTitle').textContent = isReg ? 'নতুন অ্যাকাউন্ট' : 'গ্রাহক লগইন';
+      document.getElementById('nameGroup').style.display = isReg ? 'block' : 'none';
+      document.getElementById('phoneGroup').style.display = isReg ? 'block' : 'none';
+      document.getElementById('authMsg').innerHTML = '';
+      document.getElementById('authModal').classList.add('open');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.remove('open');
+    }
+
+    function renderUserState(user) {
+      currentUser = user;
+      const authChip = document.getElementById('authChip');
+      const walletChip = document.getElementById('walletChip');
+      const openBtn = document.getElementById('authOpenBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+
       if (user) {
-        bar.innerHTML = `${user.name} (${user.email}) | <a href="#" onclick="logoutUser();return false;" style="color:#f87171;">Logout</a>`;
+        authChip.textContent = user.name || user.email;
+        walletChip.textContent = `Wallet: ৳${Number(user.balance || 0).toFixed(2)}`;
+        openBtn.style.display = 'none';
+        logoutBtn.style.display = 'inline-block';
       } else {
-        bar.textContent = 'লগইন করা হয়নি';
+        authChip.textContent = 'Guest';
+        walletChip.textContent = 'Wallet: ৳0.00';
+        openBtn.style.display = 'inline-block';
+        logoutBtn.style.display = 'none';
       }
     }
 
     async function loadMe() {
       const token = localStorage.getItem(TOKEN_KEY);
-      if (!token) return setUserBar(null);
+      if (!token) return renderUserState(null);
       try {
         const res = await fetch('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } });
-        if (!res.ok) return setUserBar(null);
+        if (!res.ok) return renderUserState(null);
         const data = await res.json();
-        setUserBar(data.user);
+        renderUserState(data.user);
       } catch {
-        setUserBar(null);
+        renderUserState(null);
       }
     }
 
     function logoutUser() {
       localStorage.removeItem(TOKEN_KEY);
-      setUserBar(null);
+      renderUserState(null);
     }
 
-    async function loginUser() {
-      const email = document.getElementById('authEmail').value.trim();
-      const password = document.getElementById('authPassword').value;
-      const msg = document.getElementById('authMsg');
-      try {
-        const res = await fetch('/api/auth/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password })
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          msg.innerHTML = `<div class="msg err">${data.error || 'Login failed'}</div>`;
-          return;
-        }
-        localStorage.setItem(TOKEN_KEY, data.token);
-        setUserBar(data.user);
-        msg.innerHTML = `<div class="msg ok">লগইন সফল!</div>`;
-      } catch {
-        msg.innerHTML = `<div class="msg err">সার্ভার এরর</div>`;
-      }
-    }
-
-    async function registerUser() {
+    async function submitAuth(mode) {
       const name = document.getElementById('authName').value.trim();
       const email = document.getElementById('authEmail').value.trim();
       const phone = document.getElementById('authPhone').value.trim();
       const password = document.getElementById('authPassword').value;
       const msg = document.getElementById('authMsg');
+
+      if (mode === 'register' && document.getElementById('nameGroup').style.display === 'none') {
+        openAuthModal('register');
+        return;
+      }
+
+      const url = mode === 'register' ? '/api/auth/register' : '/api/auth/login';
+      const payload = mode === 'register' ? { name, email, phone, password } : { email, password };
+
       try {
-        const res = await fetch('/api/auth/register', {
+        const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, phone, password })
+          body: JSON.stringify(payload)
         });
         const data = await res.json();
         if (!res.ok) {
-          msg.innerHTML = `<div class="msg err">${data.error || 'Register failed'}</div>`;
+          msg.innerHTML = `<div class="msg err">${data.error || 'ব্যর্থ হয়েছে'}</div>`;
           return;
         }
         localStorage.setItem(TOKEN_KEY, data.token);
-        setUserBar(data.user);
-        msg.innerHTML = `<div class="msg ok">অ্যাকাউন্ট তৈরি ও লগইন সফল!</div>`;
+        renderUserState(data.user);
+        msg.innerHTML = `<div class="msg ok">${mode === 'register' ? 'অ্যাকাউন্ট তৈরি হয়েছে!' : 'লগইন সফল!'}</div>`;
+        setTimeout(closeAuthModal, 600);
       } catch {
-        msg.innerHTML = `<div class="msg err">সার্ভার এরর</div>`;
+        msg.innerHTML = `<div class="msg err">সার্ভারের সাথে সংযোগ হয়নি</div>`;
       }
+    }
+
+    function openPackageCategory(category) {
+      currentCategory = category;
+      document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+      const activeCard = document.getElementById(`cat-${category}`);
+      if (activeCard) activeCard.classList.add('active');
+
+      const headingMap = {
+        offer: 'ডায়মন্ডের অফারসমূহ',
+        diamond: 'রেগুলার ডায়মন্ড প্যাকেজসমূহ',
+        all: 'সব অফার ও ডায়মন্ড প্যাকেজ'
+      };
+      document.getElementById('offersHeading').textContent = headingMap[category] || 'ডায়মন্ডের অফারসমূহ';
+
+      const section = document.getElementById('offersSection');
+      section.classList.add('open');
+      renderPackages();
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function hideOffersSection() {
+      currentCategory = null;
+      document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+      document.getElementById('offersSection').classList.remove('open');
+    }
+
+    function renderPackages() {
+      const grid = document.getElementById('packagesGrid');
+      const select = document.getElementById('pkgSelect');
+      const prevSelected = select.value;
+
+      const filtered = allPackages.filter(p => {
+        if (currentCategory === 'offer') return Boolean(p.is_offer);
+        if (currentCategory === 'diamond') return !p.is_offer;
+        return true;
+      });
+
+      const listForSelect = filtered.length ? filtered : allPackages;
+      select.innerHTML = listForSelect.map(p =>
+        `<option value="${p.id}">${p.title} — ৳${Number(p.price)}</option>`
+      ).join('');
+
+      if (prevSelected && listForSelect.some(p => String(p.id) === String(prevSelected))) {
+        select.value = prevSelected;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="pkg-card ${String(p.id) === String(select.value) ? 'selected' : ''}" onclick="pickPackage(${p.id})">
+          <div>
+            ${p.is_offer
+              ? '<span class="badge">OFFER</span>'
+              : '<span class="badge" style="background:rgba(56,189,248,0.16);color:#7dd3fc;border-color:rgba(56,189,248,0.35);">DIAMOND</span>'}
+            <div class="pkg-game">${p.game || 'Free Fire'}</div>
+            <div class="pkg-title">${p.title}</div>
+          </div>
+          <div class="pkg-price">৳${Number(p.price)}</div>
+        </div>
+      `).join('') || '<div class="msg err">এই ক্যাটাগরিতে কোনো প্যাকেজ নেই।</div>';
+
+      syncSelectedCard();
+    }
+
+    function pickPackage(id) {
+      document.getElementById('pkgSelect').value = String(id);
+      renderPackages();
+      document.getElementById('orderUid').focus();
+    }
+
+    function syncSelectedCard() {
+      const select = document.getElementById('pkgSelect');
+      const pkg = allPackages.find(p => String(p.id) === String(select.value));
+      document.getElementById('totalPrice').textContent = `৳${pkg ? Number(pkg.price) : 0}`;
+      document.querySelectorAll('.pkg-card').forEach(card => {
+        const match = card.getAttribute('onclick')?.includes(`(${select.value})`);
+        card.classList.toggle('selected', Boolean(match));
+      });
     }
 
     async function loadPackages() {
-      const grid = document.getElementById('packagesGrid');
-      const select = document.getElementById('pkgSelect');
       try {
         const res = await fetch('/api/packages');
         const data = await res.json();
-        packagesData = data.packages || [];
-        select.innerHTML = packagesData.map(p =>
-          `<option value="${p.id}">${p.title} - ৳${p.price}</option>`
-        ).join('');
-        grid.innerHTML = packagesData.map(p => `
-          <div class="card">
-            ${p.is_offer ? '<span class="badge">OFFER</span>' : ''}
-            <div style="color:#94a3b8;font-size:12px;">${p.game}</div>
-            <h4 style="margin:6px 0;">${p.title}</h4>
-            <div class="price">৳${p.price}</div>
-            <button onclick="selectPackage(${p.id})">Select Package</button>
-          </div>
-        `).join('');
+        allPackages = data.packages || [];
       } catch {
-        grid.innerHTML = '<div class="msg err">প্যাকেজ লোড করা যায়নি।</div>';
+        document.getElementById('packagesGrid').innerHTML = '<div class="msg err">প্যাকেজ লোড করা যায়নি।</div>';
       }
-    }
-
-    function selectPackage(id) {
-      document.getElementById('pkgSelect').value = String(id);
-      document.getElementById('orderUid').focus();
     }
 
     async function placeOrder() {
       const package_id = document.getElementById('pkgSelect').value;
       const uid = document.getElementById('orderUid').value.trim();
-      const payment_method = document.getElementById('paymentMethod').value;
+      const payment_method = 'bKash';
       const trx_id = document.getElementById('trxId').value.trim();
-      const email = document.getElementById('authEmail').value.trim();
       const msg = document.getElementById('orderMsg');
+
+      if (!uid) {
+        msg.innerHTML = '<div class="msg err">আগে Player UID লিখুন।</div>';
+        return;
+      }
+
       try {
         const res = await fetch('/api/orders', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ package_id, uid, payment_method, trx_id, email })
+          body: JSON.stringify({
+            package_id,
+            uid,
+            payment_method,
+            trx_id,
+            email: currentUser?.email || ''
+          })
         });
         const data = await res.json();
         if (!res.ok) {
-          msg.innerHTML = `<div class="msg err">${data.error || 'Order failed'}</div>`;
+          msg.innerHTML = `<div class="msg err">${data.error || 'অর্ডার জমা হয়নি'}</div>`;
           return;
         }
-        msg.innerHTML = `<div class="msg ok">অর্ডার #${data.order.id} জমা হয়েছে (Pending)!</div>`;
+        msg.innerHTML = `<div class="msg ok">অর্ডার #${data.order.id} জমা হয়েছে (Pending)।</div>`;
+        document.getElementById('trxId').value = '';
       } catch {
-        msg.innerHTML = `<div class="msg err">অর্ডার সাবমিট হয়নি</div>`;
+        msg.innerHTML = '<div class="msg err">সার্ভার এরর হয়েছে।</div>';
       }
     }
 
