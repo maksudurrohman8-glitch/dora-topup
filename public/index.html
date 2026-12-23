@@ -17,6 +17,7 @@
       --green: #16a34a;
       --green-soft: #dcfce7;
       --blue: #2563eb;
+      --bkash: #e2136e;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 96px; }
@@ -95,10 +96,23 @@
     .done-pill { background: var(--green-soft); color: var(--green); font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px; }
     .pending-pill { background: #fef3c7; color: #b45309; font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px; }
 
+    /* bKash Number Box */
+    .bkash-box {
+      background: #fdf2f8; border: 1.5px solid #f9a8d4; border-radius: 14px;
+      padding: 12px 14px; margin: 12px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .bkash-meta small { display: block; color: var(--bkash); font-weight: 800; font-size: 11px; }
+    .bkash-meta strong { font-size: 17px; color: #111827; letter-spacing: 0.3px; }
+    .copy-btn {
+      background: var(--bkash); color: #fff; border: none; border-radius: 10px;
+      padding: 8px 13px; font-weight: 800; font-size: 12px; cursor: pointer;
+    }
+
     /* My Orders detailed card */
     .order-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; margin: 12px 0; font-size: 13px; }
-    .kv-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; }
+    .kv-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; font-size: 14px; }
     .kv-row span { color: var(--muted); }
     .kv-row strong { color: var(--ink); }
 
@@ -290,7 +304,19 @@
       <div class="sec-title">Add Money (bKash)</div>
       <div class="card">
         <div class="kv-row"><span>বর্তমান ওয়ালেট ব্যালেন্স</span><strong id="addMoneyBal">৳0.00</strong></div>
-        <div class="kv-row"><span>WhatsApp Support</span><strong>+971 0552793419</strong></div>
+        <div class="kv-row">
+          <span>WhatsApp Support</span>
+          <a href="https://wa.me/9710552793419" target="_blank" rel="noopener" style="color:var(--blue);font-weight:800;text-decoration:underline;">+971 0552793419</a>
+        </div>
+
+        <div class="bkash-box">
+          <div class="bkash-meta">
+            <small>bKash Number (Send Money / Cash Out)</small>
+            <strong id="bkashNumberText">01767952819</strong>
+          </div>
+          <button type="button" class="copy-btn" onclick="copyBkashNumber()">Copy Number</button>
+        </div>
+
         <label for="addAmount">টাকার পরিমাণ (BDT)</label>
         <input id="addAmount" type="number" placeholder="যেমন: 500" />
         <label for="addMethod">পেমেন্ট মেথড</label>
@@ -388,6 +414,13 @@
       <input id="orderUid" type="text" placeholder="যেমন: 1234567890" />
       <label for="paymentMethod">পেমেন্ট মেথড</label>
       <select id="paymentMethod"><option value="bKash" selected>bKash</option></select>
+      <div class="bkash-box">
+        <div class="bkash-meta">
+          <small>bKash Number</small>
+          <strong class="bkash-num-copy">01767952819</strong>
+        </div>
+        <button type="button" class="copy-btn" onclick="copyBkashNumber()">Copy</button>
+      </div>
       <label for="trxId">bKash Transaction ID (TrxID)</label>
       <input id="trxId" type="text" placeholder="bKash TrxID লিখুন" />
       <div style="display:flex;justify-content:space-between;margin-top:12px;font-weight:800;">
@@ -421,11 +454,23 @@
   </div>
 
   <script>
+    const BKASH_NUMBER = '01767952819';
     const TOKEN_KEY = 'diamond_user_token';
     const ORDERS_KEY = 'diamond_my_orders';
     let packages = [];
     let currentUser = null;
     let myOrders = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+
+    document.getElementById('bkashNumberText').textContent = BKASH_NUMBER;
+    document.querySelectorAll('.bkash-num-copy').forEach(el => { el.textContent = BKASH_NUMBER; });
+
+    function copyBkashNumber() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(BKASH_NUMBER).catch(() => {});
+      }
+      const msg = document.getElementById('addMoneyMsg');
+      msg.innerHTML = `<div class="msg ok">bKash নম্বর (${BKASH_NUMBER}) কপি হয়েছে।</div>`;
+    }
 
     function switchTab(tab) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
