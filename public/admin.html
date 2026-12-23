@@ -24,32 +24,25 @@
         <p class="text-xs text-gray-500">Diamond Shop BD Control Panel</p>
       </div>
 
-      <div class="space-y-3">
+      <form id="loginForm" class="space-y-3" onsubmit="event.preventDefault(); adminLogin();">
         <div>
           <label class="text-xs font-bold text-gray-600 block mb-1">Username</label>
-          <input id="adminUser" type="text" placeholder="admin" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-purple-600" />
+          <input id="adminUser" type="text" autocomplete="username" placeholder="Ervan" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-purple-600" required />
         </div>
         <div>
           <label class="text-xs font-bold text-gray-600 block mb-1">Password</label>
-          <input id="adminPass" type="password" placeholder="••••••" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-purple-600" />
+          <input id="adminPass" type="password" autocomplete="current-password" placeholder="••••••••" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-purple-600" required />
         </div>
         <p id="loginError" class="text-xs text-red-600 font-bold hidden">ভুল ইউজারনেম বা পাসওয়ার্ড!</p>
-        <button onclick="adminLogin()" class="w-full brand-gradient text-white py-3 rounded-xl font-bold text-sm shadow-md">
+        <button id="loginBtn" type="submit" class="w-full brand-gradient text-white py-3 rounded-xl font-bold text-sm shadow-md">
           Login to Admin Panel
         </button>
-      </div>
-
-      <div class="text-center">
-        <a href="index.html" class="text-xs font-bold text-purple-700 hover:underline">
-          <i class="fa-solid fa-arrow-left mr-1"></i> ওয়েবসাইটে ফিরে যান
-        </a>
-      </div>
+      </form>
     </div>
   </div>
 
   <!-- ==================== ADMIN DASHBOARD ==================== -->
   <div id="adminDashboard" class="hidden">
-    <!-- Header -->
     <header class="brand-gradient text-white shadow-md sticky top-0 z-40">
       <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
@@ -60,9 +53,9 @@
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <a href="index.html" class="bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg text-xs font-bold">
-            <i class="fa-solid fa-store mr-1"></i> Shop
-          </a>
+          <button onclick="renderAll()" class="bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg text-xs font-bold">
+            <i class="fa-solid fa-rotate mr-1"></i> Refresh
+          </button>
           <button onclick="adminLogout()" class="bg-red-500 hover:bg-red-600 px-3 py-1.5 rounded-lg text-xs font-bold">
             Logout
           </button>
@@ -108,7 +101,7 @@
       <section id="sec-orders" class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
         <div class="p-4 border-b border-gray-100 flex items-center justify-between">
           <h2 class="font-extrabold text-gray-800 text-sm">সব কাস্টমারের অর্ডার ও Player ID</h2>
-          <button onclick="renderAll()" class="text-xs font-bold text-purple-700"><i class="fa-solid fa-rotate mr-1"></i>Refresh</button>
+          <span class="text-[11px] text-gray-400">স্ট্যাটাস বদলালে সাথে সাথে সেভ হয়</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs">
@@ -149,7 +142,6 @@
 
       <!-- ==================== PACKAGES SECTION ==================== -->
       <section id="sec-packages" class="hidden space-y-4">
-        <!-- Add New Package Form -->
         <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
           <h2 class="font-extrabold text-gray-800 text-sm mb-3">নতুন প্যাকেজ যোগ করুন</h2>
           <div class="grid grid-cols-1 md:grid-cols-4 gap-2.5">
@@ -162,14 +154,13 @@
               <option value="levelup">Level Up Pass</option>
             </select>
             <input id="newPkgName" type="text" placeholder="প্যাকেজের নাম (যেমন: 2000 Diamond)" class="border border-gray-300 rounded-xl px-3 py-2 text-xs" />
-            <input id="newPkgPrice" type="number" placeholder="দাম (BDT)" class="border border-gray-300 rounded-xl px-3 py-2 text-xs" />
+            <input id="newPkgPrice" type="number" min="1" placeholder="দাম (BDT)" class="border border-gray-300 rounded-xl px-3 py-2 text-xs" />
             <button onclick="addPackage()" class="brand-gradient text-white rounded-xl py-2 text-xs font-bold shadow">
               <i class="fa-solid fa-plus mr-1"></i> Add Package
             </button>
           </div>
         </div>
 
-        <!-- Package List -->
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           <div class="p-4 border-b border-gray-100">
             <h2 class="font-extrabold text-gray-800 text-sm">প্যাকেজের দাম পরিবর্তন ও মুছে ফেলা</h2>
@@ -193,43 +184,100 @@
   </div>
 
   <script>
-    const ADMIN_USER = 'admin';
-    const ADMIN_PASS = '123456';
+    const TOKEN_KEY = 'dsbd_admin_token';
+    const STATUS_VALUES = ['Pending', 'Processing', 'Completed', 'Rejected'];
 
-    function getDB(key, fallback) {
-      try {
-        const val = localStorage.getItem(key);
-        return val ? JSON.parse(val) : fallback;
-      } catch {
-        return fallback;
+    function getToken() {
+      return sessionStorage.getItem(TOKEN_KEY) || '';
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showDashboard() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('adminDashboard').classList.remove('hidden');
+    }
+
+    function showLogin(message = '') {
+      sessionStorage.removeItem(TOKEN_KEY);
+      document.getElementById('adminDashboard').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      const errEl = document.getElementById('loginError');
+      if (message) {
+        errEl.textContent = message;
+        errEl.classList.remove('hidden');
+      } else {
+        errEl.classList.add('hidden');
       }
     }
-    function setDB(key, value) {
-      localStorage.setItem(key, JSON.stringify(value));
+
+    async function adminApi(url, options = {}) {
+      const token = getToken();
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          ...(options.headers || {})
+        }
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401 || res.status === 403) {
+        showLogin('সেশন শেষ হয়েছে বা অনুমোদন নেই। আবার লগইন করুন।');
+        throw new Error(data.error || 'Unauthorized');
+      }
+      if (!res.ok) {
+        throw new Error(data.error || 'রিকোয়েস্ট ব্যর্থ হয়েছে।');
+      }
+      return data;
     }
 
-    function adminLogin() {
-      const u = document.getElementById('adminUser').value.trim();
-      const p = document.getElementById('adminPass').value.trim();
-      if (u === ADMIN_USER && p === ADMIN_PASS) {
-        sessionStorage.setItem('dsbd_admin_logged', '1');
-        document.getElementById('loginScreen').classList.add('hidden');
-        document.getElementById('adminDashboard').classList.remove('hidden');
-        renderAll();
-      } else {
-        document.getElementById('loginError').classList.remove('hidden');
+    async function adminLogin() {
+      const username = document.getElementById('adminUser').value.trim();
+      const password = document.getElementById('adminPass').value;
+      const errEl = document.getElementById('loginError');
+      const btn = document.getElementById('loginBtn');
+
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Logging in...';
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok || !data.token) {
+          errEl.textContent = data.error || 'ভুল ইউজারনেম বা পাসওয়ার্ড!';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        sessionStorage.setItem(TOKEN_KEY, data.token);
+        showDashboard();
+        await renderAll();
+      } catch {
+        errEl.textContent = 'সার্ভারের সাথে কানেক্ট করা যাচ্ছে না!';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Login to Admin Panel';
       }
     }
 
     function adminLogout() {
-      sessionStorage.removeItem('dsbd_admin_logged');
-      location.reload();
-    }
-
-    if (sessionStorage.getItem('dsbd_admin_logged') === '1') {
-      document.getElementById('loginScreen').classList.add('hidden');
-      document.getElementById('adminDashboard').classList.remove('hidden');
-      renderAll();
+      showLogin('');
+      document.getElementById('loginForm').reset();
     }
 
     function showSection(sec) {
@@ -241,158 +289,174 @@
       document.getElementById('tabBtn-' + sec).className = 'px-4 py-2 rounded-xl text-xs font-bold bg-purple-700 text-white shrink-0';
     }
 
-    function renderAll() {
-      renderStats();
-      renderOrders();
-      renderWalletReqs();
-      renderPackages();
+    async function renderAll() {
+      try {
+        const overview = await adminApi('/api/admin/overview');
+        renderStats(overview.stats || {});
+        renderOrders(overview.orders || []);
+        renderWalletReqs(overview.walletRequests || []);
+        renderPackages(overview.packages || []);
+      } catch {
+        // Handled by adminApi
+      }
     }
 
-    function renderStats() {
-      const orders = getDB('dsbd_orders', []);
-      const pkgs = getDB('dsbd_packages', []);
-      const completedSales = orders
-        .filter(o => o.status === 'Completed')
-        .reduce((sum, o) => sum + Number(o.price), 0);
-      const pendingCount = orders.filter(o => o.status === 'Pending').length;
-
-      document.getElementById('totalOrdersStat').textContent = orders.length;
-      document.getElementById('totalSalesStat').textContent = '৳ ' + completedSales;
-      document.getElementById('pendingOrdersStat').textContent = pendingCount;
-      document.getElementById('totalPackagesStat').textContent = pkgs.length;
+    function renderStats(stats) {
+      document.getElementById('totalOrdersStat').textContent = Number(stats.totalOrders || 0);
+      document.getElementById('totalSalesStat').textContent = '৳ ' + Number(stats.completedSales || 0);
+      document.getElementById('pendingOrdersStat').textContent = Number(stats.pendingOrders || 0);
+      document.getElementById('totalPackagesStat').textContent = Number(stats.totalPackages || 0);
     }
 
-    function renderOrders() {
-      const orders = getDB('dsbd_orders', []);
+    function renderOrders(orders) {
       const tbody = document.getElementById('adminOrdersTable');
-      if (orders.length === 0) {
+      if (!orders.length) {
         tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-gray-400">এখনো কোনো অর্ডার আসেনি।</td></tr>`;
         return;
       }
-      tbody.innerHTML = orders.map(o => `
-        <tr class="hover:bg-gray-50">
-          <td class="p-3 font-bold text-gray-800">#${o.id}<div class="text-[10px] text-gray-400 font-normal">${o.date}</div></td>
-          <td class="p-3"><div class="font-bold">${o.packageName}</div><div class="text-purple-700 font-bold">৳${o.price}</div></td>
-          <td class="p-3 font-mono font-bold text-gray-800">${o.playerId}</td>
-          <td class="p-3">
-            <div class="font-bold text-pink-600">${o.paymentMethod}: ${o.senderNumber}</div>
-            <div class="font-mono text-[11px] bg-gray-100 inline-block px-1.5 py-0.5 rounded mt-0.5">${o.trxId}</div>
-          </td>
-          <td class="p-3">
-            <select onchange="updateOrderStatus(${o.id}, this.value)" class="border border-gray-300 rounded-lg px-2 py-1.5 text-xs font-bold bg-white">
-              <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
-              <option value="Processing" ${o.status === 'Processing' ? 'selected' : ''}>Processing</option>
-              <option value="Completed" ${o.status === 'Completed' ? 'selected' : ''}>Completed</option>
-              <option value="Rejected" ${o.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
-            </select>
-          </td>
-        </tr>
-      `).join('');
+
+      tbody.innerHTML = orders.map(o => {
+        const optionsHtml = STATUS_VALUES.map(st =>
+          `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`
+        ).join('');
+        const dateStr = o.createdAt ? new Date(o.createdAt).toLocaleString('en-GB') : '';
+
+        return `
+          <tr class="hover:bg-gray-50">
+            <td class="p-3 font-bold text-gray-800">#${escapeHtml(o.orderCode || o._id)}<div class="text-[10px] text-gray-400 font-normal">${escapeHtml(dateStr)}</div></td>
+            <td class="p-3"><div class="font-bold">${escapeHtml(o.packageName)}</div><div class="text-purple-700 font-bold">৳${Number(o.price)}</div></td>
+            <td class="p-3 font-mono font-bold text-gray-800">${escapeHtml(o.playerId)}</td>
+            <td class="p-3">
+              <div class="font-bold text-pink-600">${escapeHtml(o.paymentMethod)}: ${escapeHtml(o.senderNumber)}</div>
+              <div class="font-mono text-[11px] bg-gray-100 inline-block px-1.5 py-0.5 rounded mt-0.5">${escapeHtml(o.trxId)}</div>
+            </td>
+            <td class="p-3">
+              <select onchange="updateOrderStatus('${escapeHtml(o._id)}', this.value)" class="border border-gray-300 rounded-lg px-2 py-1.5 text-xs font-bold bg-white">
+                ${optionsHtml}
+              </select>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
-    function updateOrderStatus(orderId, newStatus) {
-      const orders = getDB('dsbd_orders', []);
-      const idx = orders.findIndex(o => o.id === orderId);
-      if (idx !== -1) {
-        orders[idx].status = newStatus;
-        setDB('dsbd_orders', orders);
-        renderStats();
+    async function updateOrderStatus(orderId, status) {
+      try {
+        await adminApi(`/api/admin/orders/${encodeURIComponent(orderId)}/status`, {
+          method: 'PATCH',
+          body: JSON.stringify({ status })
+        });
+        await renderAll();
+      } catch (err) {
+        alert(err.message);
       }
     }
 
-    function renderWalletReqs() {
-      const reqs = getDB('dsbd_wallet_reqs', []);
+    function renderWalletReqs(reqs) {
       const tbody = document.getElementById('adminWalletTable');
-      if (reqs.length === 0) {
+      if (!reqs.length) {
         tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-gray-400">কোনো Add Money রিকোয়েস্ট নেই।</td></tr>`;
         return;
       }
+
       tbody.innerHTML = reqs.map(r => `
         <tr class="hover:bg-gray-50">
-          <td class="p-3 font-bold">#${r.id}</td>
-          <td class="p-3 font-extrabold text-emerald-600">৳${r.amount}</td>
-          <td class="p-3 font-bold">${r.sender}</td>
-          <td class="p-3 font-mono">${r.trxId}</td>
+          <td class="p-3 font-bold">#${escapeHtml(String(r._id).slice(-6))}</td>
+          <td class="p-3 font-extrabold text-emerald-600">৳${Number(r.amount)}</td>
+          <td class="p-3 font-bold">${escapeHtml(r.senderNumber)}</td>
+          <td class="p-3 font-mono">${escapeHtml(r.trxId)}</td>
           <td class="p-3">
             ${r.status === 'Pending' ? `
-              <button onclick="approveWallet(${r.id})" class="bg-emerald-500 text-white px-2.5 py-1 rounded text-[11px] font-bold mr-1">Approve</button>
-              <button onclick="rejectWallet(${r.id})" class="bg-red-500 text-white px-2.5 py-1 rounded text-[11px] font-bold">Reject</button>
-            ` : `<span class="font-bold ${r.status === 'Completed' ? 'text-emerald-600' : 'text-red-500'}">${r.status}</span>`}
+              <button onclick="reviewWallet('${escapeHtml(r._id)}', 'approve')" class="bg-emerald-500 text-white px-2.5 py-1 rounded text-[11px] font-bold mr-1">Approve</button>
+              <button onclick="reviewWallet('${escapeHtml(r._id)}', 'reject')" class="bg-red-500 text-white px-2.5 py-1 rounded text-[11px] font-bold">Reject</button>
+            ` : `<span class="font-bold ${r.status === 'Completed' ? 'text-emerald-600' : 'text-red-500'}">${escapeHtml(r.status)}</span>`}
           </td>
         </tr>
       `).join('');
     }
 
-    function approveWallet(reqId) {
-      const reqs = getDB('dsbd_wallet_reqs', []);
-      const idx = reqs.findIndex(r => r.id === reqId);
-      if (idx !== -1 && reqs[idx].status === 'Pending') {
-        reqs[idx].status = 'Completed';
-        setDB('dsbd_wallet_reqs', reqs);
-        const curBal = Number(localStorage.getItem('dsbd_wallet_balance') || 0);
-        localStorage.setItem('dsbd_wallet_balance', String(curBal + Number(reqs[idx].amount)));
-        renderWalletReqs();
+    async function reviewWallet(reqId, action) {
+      try {
+        await adminApi(`/api/admin/wallet/${encodeURIComponent(reqId)}/review`, {
+          method: 'POST',
+          body: JSON.stringify({ action })
+        });
+        await renderAll();
+      } catch (err) {
+        alert(err.message);
       }
     }
 
-    function rejectWallet(reqId) {
-      const reqs = getDB('dsbd_wallet_reqs', []);
-      const idx = reqs.findIndex(r => r.id === reqId);
-      if (idx !== -1 && reqs[idx].status === 'Pending') {
-        reqs[idx].status = 'Rejected';
-        setDB('dsbd_wallet_reqs', reqs);
-        renderWalletReqs();
-      }
-    }
-
-    function renderPackages() {
-      const pkgs = getDB('dsbd_packages', []);
+    function renderPackages(pkgs) {
       const tbody = document.getElementById('adminPackagesTable');
+      if (!pkgs.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-gray-400">কোনো প্যাকেজ নেই।</td></tr>`;
+        return;
+      }
+
       tbody.innerHTML = pkgs.map(p => `
         <tr class="hover:bg-gray-50">
-          <td class="p-3 uppercase text-[10px] font-bold text-gray-500">${p.category}</td>
-          <td class="p-3 font-bold text-gray-800">${p.name}</td>
+          <td class="p-3 uppercase text-[10px] font-bold text-gray-500">${escapeHtml(p.category)}</td>
+          <td class="p-3 font-bold text-gray-800">${escapeHtml(p.name)}</td>
           <td class="p-3">
-            <input type="number" value="${p.price}" id="price-${p.id}" class="w-24 border border-gray-300 rounded-lg px-2 py-1 text-xs font-bold" />
+            <input type="number" min="1" value="${Number(p.price)}" id="price-${escapeHtml(p._id)}" class="w-24 border border-gray-300 rounded-lg px-2 py-1 text-xs font-bold" />
           </td>
           <td class="p-3 space-x-1">
-            <button onclick="updatePkgPrice(${p.id})" class="bg-blue-600 text-white px-2.5 py-1 rounded text-[11px] font-bold">Save</button>
-            <button onclick="deletePkg(${p.id})" class="bg-red-500 text-white px-2.5 py-1 rounded text-[11px] font-bold">Delete</button>
+            <button onclick="updatePkgPrice('${escapeHtml(p._id)}')" class="bg-blue-600 text-white px-2.5 py-1 rounded text-[11px] font-bold">Save</button>
+            <button onclick="deletePkg('${escapeHtml(p._id)}')" class="bg-red-500 text-white px-2.5 py-1 rounded text-[11px] font-bold">Delete</button>
           </td>
         </tr>
       `).join('');
     }
 
-    function addPackage() {
+    async function addPackage() {
       const category = document.getElementById('newPkgCat').value;
       const name = document.getElementById('newPkgName').value.trim();
       const price = Number(document.getElementById('newPkgPrice').value);
-      if (!name || !price) return alert('প্যাকেজের নাম ও দাম দিন!');
+      if (!name || !price || price < 1) return alert('প্যাকেজের নাম ও সঠিক দাম দিন!');
 
-      const pkgs = getDB('dsbd_packages', []);
-      pkgs.push({ id: Date.now(), category, name, price });
-      setDB('dsbd_packages', pkgs);
-      document.getElementById('newPkgName').value = '';
-      document.getElementById('newPkgPrice').value = '';
-      renderAll();
-    }
-
-    function updatePkgPrice(id) {
-      const newPrice = Number(document.getElementById('price-' + id).value);
-      if (!newPrice) return alert('সঠিক দাম লিখুন!');
-      const pkgs = getDB('dsbd_packages', []);
-      const idx = pkgs.findIndex(p => p.id === id);
-      if (idx !== -1) {
-        pkgs[idx].price = newPrice;
-        setDB('dsbd_packages', pkgs);
-        alert('দাম আপডেট হয়েছে!');
+      try {
+        await adminApi('/api/admin/packages', {
+          method: 'POST',
+          body: JSON.stringify({ category, name, price })
+        });
+        document.getElementById('newPkgName').value = '';
+        document.getElementById('newPkgPrice').value = '';
+        await renderAll();
+      } catch (err) {
+        alert(err.message);
       }
     }
 
-    function deletePkg(id) {
+    async function updatePkgPrice(id) {
+      const input = document.getElementById('price-' + id);
+      const price = Number(input?.value);
+      if (!price || price < 1) return alert('সঠিক দাম লিখুন!');
+
+      try {
+        await adminApi(`/api/admin/packages/${encodeURIComponent(id)}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ price })
+        });
+        alert('দাম আপডেট হয়েছে!');
+        await renderAll();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function deletePkg(id) {
       if (!confirm('এই প্যাকেজটি মুছে ফেলতে চান?')) return;
-      const pkgs = getDB('dsbd_packages', []).filter(p => p.id !== id);
-      setDB('dsbd_packages', pkgs);
+      try {
+        await adminApi(`/api/admin/packages/${encodeURIComponent(id)}`, { method: 'DELETE' });
+        await renderAll();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    if (getToken()) {
+      showDashboard();
       renderAll();
     }
   </script>
