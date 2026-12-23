@@ -18,7 +18,6 @@
     .bkash-pink {
       background-color: #e2136e;
     }
-    .hide-scrollbar::-webkit-scrollbar { display: none; }
     .bottom-nav-shadow { box-shadow: 0 -4px 20px rgba(0,0,0,0.06); }
     .fab-shadow { box-shadow: 0 6px 20px rgba(109, 40, 217, 0.45); }
     .marquee {
@@ -94,24 +93,15 @@
         <i class="fa-solid fa-gem text-white/15 text-8xl absolute -right-4 -bottom-4 rotate-12"></i>
       </div>
 
-      <!-- Support Buttons (Only WhatsApp - Telegram Removed) -->
-      <div class="grid grid-cols-2 gap-2.5">
-        <a href="https://wa.me/9710552793419" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl p-3 flex items-center gap-2.5 shadow-sm transition">
+      <!-- Support Button (Only WhatsApp - Admin & Telegram Removed) -->
+      <div class="grid grid-cols-1">
+        <a href="https://wa.me/9710552793419" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl p-3 flex items-center justify-center gap-2.5 shadow-sm transition">
           <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-lg">
             <i class="fa-brands fa-whatsapp"></i>
           </div>
-          <div class="leading-tight">
+          <div class="leading-tight text-left">
             <div class="text-[10px] opacity-90">SUPPORT</div>
             <div class="text-xs font-bold">WhatsApp Chat</div>
-          </div>
-        </a>
-        <a href="admin.html" class="bg-slate-800 hover:bg-slate-900 text-white rounded-xl p-3 flex items-center gap-2.5 shadow-sm transition">
-          <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center text-lg">
-            <i class="fa-solid fa-shield-halved"></i>
-          </div>
-          <div class="leading-tight">
-            <div class="text-[10px] opacity-80">CONTROL PANEL</div>
-            <div class="text-xs font-bold">Admin Login</div>
           </div>
         </a>
       </div>
@@ -123,9 +113,7 @@
           <h2 class="font-extrabold text-gray-800 text-base tracking-wide">TOPUP</h2>
         </div>
 
-        <div class="grid grid-cols-3 gap-2.5" id="categoryGrid">
-          <!-- Dynamically Rendered by JS -->
-        </div>
+        <div class="grid grid-cols-3 gap-2.5" id="categoryGrid"></div>
       </div>
 
       <!-- Recent Orders Live -->
@@ -142,19 +130,17 @@
               </span>
             </div>
           </div>
-          <button onclick="renderRecentOrders()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-xs hover:bg-gray-200">
+          <button onclick="loadOrdersAndRender()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-xs hover:bg-gray-200">
             <i class="fa-solid fa-rotate-right"></i>
           </button>
         </div>
-        <div id="recentOrdersList" class="space-y-2.5">
-          <!-- Populated by JS -->
-        </div>
+        <div id="recentOrdersList" class="space-y-2.5"></div>
       </div>
 
-      <!-- Contact Us Footer (No Telegram) -->
+      <!-- Contact Us Footer (No Telegram, No Admin Link) -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-2.5">
         <h3 class="font-extrabold text-gray-800 text-sm">Contact Us</h3>
-        <a href="https://wa.me/9710552793419" target="_blank" class="flex items-center gap-3 p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+        <a href="https://wa.me/9710552793419" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl bg-emerald-50 border border-emerald-100">
           <i class="fa-brands fa-whatsapp text-2xl text-emerald-500"></i>
           <div>
             <div class="text-xs font-bold text-gray-800">WhatsApp HelpLine <i class="fa-solid fa-circle-check text-blue-500 text-[10px]"></i></div>
@@ -173,7 +159,6 @@
         <i class="fa-solid fa-arrow-left"></i> হোমে ফিরে যান
       </button>
 
-      <!-- Selected Category Banner -->
       <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-purple-100 flex items-center gap-3">
         <div id="prodIconBox" class="w-12 h-12 rounded-xl brand-gradient text-white flex items-center justify-center text-xl shrink-0"></div>
         <div>
@@ -190,9 +175,7 @@
           <span class="w-6 h-6 rounded-full brand-gradient text-white text-xs font-bold flex items-center justify-center">1</span>
           <h3 class="font-bold text-gray-800 text-sm">Select Recharge</h3>
         </div>
-        <div id="packageGrid" class="grid grid-cols-2 gap-2.5">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="packageGrid" class="grid grid-cols-2 gap-2.5"></div>
       </div>
 
       <!-- Step 2: Account Info (Player ID) -->
@@ -231,12 +214,11 @@
           </button>
         </div>
 
-        <!-- bKash Direct Payment Box -->
         <div id="bkashDirectBox" class="hidden bg-pink-50 border border-pink-200 rounded-xl p-3 mb-3 space-y-2 text-xs">
           <div class="font-bold text-[#e2136e]">শুধু বিকাশ পেমেন্ট (bKash Send Money)</div>
           <div class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-pink-200">
             <span class="font-extrabold text-gray-800 text-sm">01767952819</span>
-            <button onclick="copyText('01767952819')" class="bg-[#e2136e] text-white px-2.5 py-1 rounded text-[11px] font-bold">Copy</button>
+            <button type="button" onclick="copyText('01767952819')" class="bg-[#e2136e] text-white px-2.5 py-1 rounded text-[11px] font-bold">Copy</button>
           </div>
           <input id="orderSenderNumber" type="tel" placeholder="আপনার বিকাশ নম্বর (01XXXXXXXXX)" class="w-full border border-pink-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:border-[#e2136e]" />
           <input id="orderTrxId" type="text" placeholder="bKash Transaction ID (TrxID)" class="w-full border border-pink-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:border-[#e2136e]" />
@@ -258,7 +240,6 @@
         </button>
       </div>
 
-      <!-- Rules -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 text-xs text-gray-600 space-y-1.5">
         <h3 class="font-bold text-gray-800 text-sm mb-1"><i class="fa-solid fa-file-lines text-purple-600 mr-1"></i> Rules & Conditions</h3>
         <p>• শুধুমাত্র নির্ধারিত সার্ভারে Player ID দিয়ে টপআপ হবে।</p>
@@ -273,9 +254,7 @@
         <i class="fa-solid fa-list text-purple-700"></i>
         <h2 class="font-extrabold text-gray-800 text-lg">My Orders</h2>
       </div>
-      <div id="myOrdersList" class="space-y-3">
-        <!-- Rendered by JS -->
-      </div>
+      <div id="myOrdersList" class="space-y-3"></div>
     </section>
 
     <!-- ==================== ADD MONEY (bKash ONLY) TAB ==================== -->
@@ -292,7 +271,7 @@
             <div class="text-[11px] text-pink-600 font-bold">bKash Personal Number</div>
             <div class="text-lg font-extrabold text-gray-800">01767952819</div>
           </div>
-          <button onclick="copyText('01767952819')" class="bkash-pink text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow">
+          <button type="button" onclick="copyText('01767952819')" class="bkash-pink text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow">
             <i class="fa-regular fa-copy mr-1"></i> Copy
           </button>
         </div>
@@ -360,7 +339,6 @@
         </div>
       </div>
 
-      <!-- Account Stats -->
       <div class="grid grid-cols-2 gap-2.5">
         <div class="bg-white rounded-xl p-3.5 shadow-sm border border-gray-100">
           <div class="text-[10px] text-gray-400 font-bold uppercase">Orders</div>
@@ -372,7 +350,6 @@
         </div>
       </div>
 
-      <!-- Rank Journey -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
         <div class="flex items-center justify-between mb-3">
           <div>
@@ -381,16 +358,14 @@
           </div>
           <span class="text-xs font-bold text-purple-700" id="rankProgressText">1/6</span>
         </div>
-        <div id="rankJourneyList" class="space-y-2.5">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="rankJourneyList" class="space-y-2.5"></div>
       </div>
     </section>
 
   </main>
 
   <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/9710552793419" target="_blank" class="fixed bottom-24 right-4 z-40 w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-lg hover:scale-105 transition">
+  <a href="https://wa.me/9710552793419" target="_blank" rel="noopener noreferrer" class="fixed bottom-24 right-4 z-40 w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-lg hover:scale-105 transition">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
@@ -424,28 +399,6 @@
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl hidden z-50"></div>
 
   <script>
-    // ==================== SHARED DATABASE (localStorage) ====================
-    const DEFAULT_PACKAGES = [
-      { id: 1, category: 'uid', name: '25 Diamond', price: 22 },
-      { id: 2, category: 'uid', name: '50 Diamond', price: 36 },
-      { id: 3, category: 'uid', name: '115 Diamond', price: 79 },
-      { id: 4, category: 'uid', name: '240 Diamond', price: 158 },
-      { id: 5, category: 'uid', name: '355 Diamond', price: 237 },
-      { id: 6, category: 'uid', name: '480 Diamond', price: 316 },
-      { id: 7, category: 'uid', name: '505 Diamond', price: 338 },
-      { id: 8, category: 'uid', name: '610 Diamond', price: 400 },
-      { id: 9, category: 'uid', name: '850 Diamond', price: 560 },
-      { id: 10, category: 'uid', name: '1090 Diamond', price: 710 },
-      { id: 11, category: 'weekly', name: 'Weekly Membership', price: 158 },
-      { id: 12, category: 'weekly', name: 'Monthly Membership', price: 785 },
-      { id: 13, category: 'like', name: '100 Likes Daily', price: 25 },
-      { id: 14, category: 'weeklylite', name: 'Weekly Lite (BD)', price: 55 },
-      { id: 15, category: 'indonesia', name: 'Indo 70 Diamond', price: 85 },
-      { id: 16, category: 'indonesia', name: 'Indo 140 Diamond', price: 165 },
-      { id: 17, category: 'levelup', name: 'Level Up Pass (Full)', price: 195 },
-      { id: 18, category: 'levelup', name: 'Level 6 Pass', price: 45 }
-    ];
-
     const CATEGORIES = [
       { id: 'uid', title: 'UID Topup [BD SERVER]', badge: 'ইউ আইডি টপআপ', icon: 'fa-gem', color: 'from-purple-600 to-indigo-600' },
       { id: 'weekly', title: 'Weekly / Monthly', badge: 'উইকলি মান্থলি', icon: 'fa-calendar-check', color: 'from-violet-600 to-purple-700' },
@@ -455,55 +408,90 @@
       { id: 'levelup', title: 'Level Up Pass', badge: 'লেভেল আপ পাস', icon: 'fa-arrow-trend-up', color: 'from-amber-500 to-purple-700' }
     ];
 
-    function getDB(key, fallback) {
-      try {
-        const val = localStorage.getItem(key);
-        return val ? JSON.parse(val) : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-    function setDB(key, value) {
-      localStorage.setItem(key, JSON.stringify(value));
-    }
-
-    // Initialize default data if empty
-    if (!localStorage.getItem('dsbd_packages')) setDB('dsbd_packages', DEFAULT_PACKAGES);
-    if (!localStorage.getItem('dsbd_orders')) setDB('dsbd_orders', []);
-    if (!localStorage.getItem('dsbd_wallet_reqs')) setDB('dsbd_wallet_reqs', []);
-    if (!localStorage.getItem('dsbd_wallet_balance')) localStorage.setItem('dsbd_wallet_balance', '0');
-
-    let selectedCategory = 'uid';
-    let selectedPackage = null;
-    let selectedPayMethod = 'wallet';
+    let state = {
+      category: 'uid',
+      packages: [],
+      selectedPackage: null,
+      payMethod: 'wallet',
+      walletBalance: 0,
+      walletRequests: [],
+      orders: []
+    };
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 2600);
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
     }
 
     function copyText(text) {
-      navigator.clipboard.writeText(text);
+      navigator.clipboard?.writeText(text);
       showToast('কপি হয়েছে: ' + text);
     }
 
-    function getWalletBalance() {
-      return Number(localStorage.getItem('dsbd_wallet_balance') || 0);
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function statusBadge(status) {
+      if (status === 'Completed') return `<span class="bg-emerald-100 text-emerald-700 text-[11px] font-bold px-2.5 py-1 rounded-full">✓ Completed</span>`;
+      if (status === 'Processing') return `<span class="bg-blue-100 text-blue-700 text-[11px] font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Processing</span>`;
+      if (status === 'Rejected') return `<span class="bg-red-100 text-red-700 text-[11px] font-bold px-2.5 py-1 rounded-full">✕ Rejected</span>`;
+      return `<span class="bg-amber-100 text-amber-700 text-[11px] font-bold px-2.5 py-1 rounded-full">● Pending</span>`;
     }
 
     function updateBalanceUI() {
-      const bal = getWalletBalance();
+      const bal = Number(state.walletBalance || 0);
       document.getElementById('headerWalletBalance').textContent = bal + '৳';
       document.getElementById('orderWalletBal').textContent = '৳ ' + bal.toFixed(2);
       document.getElementById('accountWalletBalance').textContent = 'Tk ' + bal;
     }
 
-    // ==================== NAVIGATION ====================
+    async function apiFetch(url, options = {}) {
+      const res = await fetch(url, {
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'রিকোয়েস্ট ব্যর্থ হয়েছে।');
+      return data;
+    }
+
+    async function loadWallet() {
+      try {
+        const data = await apiFetch('/api/wallet');
+        state.walletBalance = Number(data.balance || 0);
+        state.walletRequests = Array.isArray(data.requests) ? data.requests : [];
+      } catch {
+        state.walletBalance = 0;
+        state.walletRequests = [];
+      }
+      updateBalanceUI();
+      renderWalletHistory();
+    }
+
+    async function loadOrdersAndRender() {
+      try {
+        const data = await apiFetch('/api/orders');
+        state.orders = Array.isArray(data) ? data : [];
+      } catch {
+        state.orders = [];
+      }
+      renderRecentOrders();
+      renderMyOrders();
+      renderAccountTab();
+    }
+
     function switchTab(tab) {
-      const tabs = ['home', 'product', 'orders', 'addmoney', 'codes', 'account'];
-      tabs.forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
+      ['home', 'product', 'orders', 'addmoney', 'codes', 'account'].forEach(t => {
+        document.getElementById('tab-' + t).classList.add('hidden');
+      });
       document.getElementById('tab-' + tab).classList.remove('hidden');
 
       ['home', 'orders', 'codes', 'account'].forEach(n => {
@@ -519,20 +507,15 @@
         activeNav.classList.add('text-purple-700', 'font-bold');
       }
 
-      if (tab === 'home') renderRecentOrders();
-      if (tab === 'orders') renderMyOrders();
-      if (tab === 'addmoney') renderWalletHistory();
-      if (tab === 'account') renderAccountTab();
-      updateBalanceUI();
+      if (tab === 'home' || tab === 'orders' || tab === 'account') loadOrdersAndRender();
+      if (tab === 'addmoney') loadWallet();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ==================== HOME CATEGORIES ====================
     function renderCategories() {
-      const grid = document.getElementById('categoryGrid');
-      grid.innerHTML = CATEGORIES.map(cat => `
+      document.getElementById('categoryGrid').innerHTML = CATEGORIES.map(cat => `
         <button onclick="openCategory('${cat.id}')" class="bg-white rounded-2xl overflow-hidden shadow-sm border border-purple-100 hover:border-purple-400 transition text-center flex flex-col">
-          <div class="h-24 w-full bg-gradient-to-br ${cat.color} text-white flex flex-col items-center justify-center p-2 relative">
+          <div class="h-24 w-full bg-gradient-to-br ${cat.color} text-white flex flex-col items-center justify-center p-2">
             <i class="fa-solid ${cat.icon} text-3xl drop-shadow mb-1"></i>
             <span class="text-[10px] font-extrabold bg-black/25 px-1.5 py-0.5 rounded">${cat.badge}</span>
           </div>
@@ -543,39 +526,47 @@
       `).join('');
     }
 
-    function openCategory(catId) {
-      selectedCategory = catId;
-      selectedPackage = null;
+    async function openCategory(catId) {
+      state.category = catId;
+      state.selectedPackage = null;
       const cat = CATEGORIES.find(c => c.id === catId);
       document.getElementById('prodTitle').textContent = cat.title;
       document.getElementById('prodIconBox').innerHTML = `<i class="fa-solid ${cat.icon}"></i>`;
       document.getElementById('orderNeedAmount').textContent = '৳ 0';
-
-      const pkgs = getDB('dsbd_packages', DEFAULT_PACKAGES).filter(p => p.category === catId);
-      const grid = document.getElementById('packageGrid');
-      if (pkgs.length === 0) {
-        grid.innerHTML = `<div class="col-span-2 text-center text-xs text-gray-400 py-4">এই ক্যাটাগরিতে কোনো প্যাকেজ নেই।</div>`;
-      } else {
-        grid.innerHTML = pkgs.map(p => `
-          <button type="button" onclick="selectPackage(${p.id}, this)" class="pkg-btn border-2 border-gray-200 rounded-xl p-3 text-center hover:border-purple-400 transition bg-white">
-            <div class="text-xs font-extrabold text-gray-800">${p.name}</div>
-            <div class="text-xs font-bold text-purple-700 mt-1">BDT ${p.price}</div>
-          </button>
-        `).join('');
-      }
+      document.getElementById('packageGrid').innerHTML = `<div class="col-span-2 text-center text-xs text-gray-400 py-4">লোড হচ্ছে...</div>`;
       switchTab('product');
+
+      try {
+        state.packages = await apiFetch(`/api/packages?category=${encodeURIComponent(catId)}`);
+      } catch {
+        state.packages = [];
+      }
+
+      const grid = document.getElementById('packageGrid');
+      if (!state.packages.length) {
+        grid.innerHTML = `<div class="col-span-2 text-center text-xs text-gray-400 py-4">এই ক্যাটাগরিতে কোনো প্যাকেজ নেই।</div>`;
+        return;
+      }
+
+      grid.innerHTML = state.packages.map(p => `
+        <button type="button" onclick="selectPackage('${escapeHtml(p._id)}', this)" class="pkg-btn border-2 border-gray-200 rounded-xl p-3 text-center hover:border-purple-400 transition bg-white">
+          <div class="text-xs font-extrabold text-gray-800">${escapeHtml(p.name)}</div>
+          <div class="text-xs font-bold text-purple-700 mt-1">BDT ${Number(p.price)}</div>
+        </button>
+      `).join('');
     }
 
     function selectPackage(pkgId, btn) {
-      const pkgs = getDB('dsbd_packages', DEFAULT_PACKAGES);
-      selectedPackage = pkgs.find(p => p.id === pkgId);
+      state.selectedPackage = state.packages.find(p => String(p._id) === String(pkgId)) || null;
       document.querySelectorAll('.pkg-btn').forEach(b => {
         b.classList.remove('border-purple-600', 'bg-purple-50');
         b.classList.add('border-gray-200', 'bg-white');
       });
-      btn.classList.remove('border-gray-200', 'bg-white');
-      btn.classList.add('border-purple-600', 'bg-purple-50');
-      document.getElementById('orderNeedAmount').textContent = '৳ ' + selectedPackage.price;
+      if (btn) {
+        btn.classList.remove('border-gray-200', 'bg-white');
+        btn.classList.add('border-purple-600', 'bg-purple-50');
+      }
+      document.getElementById('orderNeedAmount').textContent = '৳ ' + (state.selectedPackage ? Number(state.selectedPackage.price) : 0);
     }
 
     function checkPlayerId() {
@@ -592,7 +583,7 @@
     }
 
     function selectPayMethod(method) {
-      selectedPayMethod = method;
+      state.payMethod = method;
       const wBtn = document.getElementById('payOptWallet');
       const bBtn = document.getElementById('payOptBkash');
       const bBox = document.getElementById('bkashDirectBox');
@@ -607,151 +598,131 @@
       }
     }
 
-    function placeOrder() {
-      if (!selectedPackage) return showToast('আগে একটি প্যাকেজ সিলেক্ট করুন!');
-      const pid = document.getElementById('playerIdInput').value.trim();
-      if (!pid || pid.length < 5) return showToast('সঠিক Player ID লিখুন!');
+    async function placeOrder() {
+      if (!state.selectedPackage) return showToast('আগে একটি প্যাকেজ সিলেক্ট করুন!');
+      const playerId = document.getElementById('playerIdInput').value.trim();
+      if (playerId.length < 5) return showToast('সঠিক Player ID লিখুন!');
 
-      let sender = 'Wallet';
-      let trxId = 'WALLET-' + Math.floor(100000 + Math.random() * 900000);
+      const payload = {
+        packageId: state.selectedPackage._id,
+        playerId,
+        paymentMethod: state.payMethod === 'bkash' ? 'bKash' : 'Wallet',
+        senderNumber: document.getElementById('orderSenderNumber').value.trim(),
+        trxId: document.getElementById('orderTrxId').value.trim()
+      };
 
-      if (selectedPayMethod === 'wallet') {
-        const bal = getWalletBalance();
-        if (bal < selectedPackage.price) {
-          return showToast('ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই! Add Money করুন অথবা bKash Pay সিলেক্ট করুন।');
-        }
-        localStorage.setItem('dsbd_wallet_balance', String(bal - selectedPackage.price));
-      } else {
-        sender = document.getElementById('orderSenderNumber').value.trim();
-        trxId = document.getElementById('orderTrxId').value.trim();
-        if (!sender || !trxId) return showToast('bKash নম্বর এবং Transaction ID দিন!');
+      if (payload.paymentMethod === 'bKash' && (!payload.senderNumber || !payload.trxId)) {
+        return showToast('bKash নম্বর এবং Transaction ID দিন!');
       }
 
-      const orders = getDB('dsbd_orders', []);
-      const newOrder = {
-        id: Math.floor(100000 + Math.random() * 900000),
-        packageName: selectedPackage.name,
-        price: selectedPackage.price,
-        playerId: pid,
-        paymentMethod: selectedPayMethod === 'wallet' ? 'Wallet' : 'bKash',
-        senderNumber: sender,
-        trxId: trxId,
-        status: 'Pending',
-        date: new Date().toLocaleString('en-GB')
-      };
-      orders.unshift(newOrder);
-      setDB('dsbd_orders', orders);
-
-      document.getElementById('playerIdInput').value = '';
-      document.getElementById('orderSenderNumber').value = '';
-      document.getElementById('orderTrxId').value = '';
-      updateBalanceUI();
-      showToast('অর্ডার সফলভাবে সম্পন্ন হয়েছে!');
-      switchTab('orders');
-    }
-
-    function statusBadge(status) {
-      if (status === 'Completed') return `<span class="bg-emerald-100 text-emerald-700 text-[11px] font-bold px-2.5 py-1 rounded-full">✓ Completed</span>`;
-      if (status === 'Processing') return `<span class="bg-blue-100 text-blue-700 text-[11px] font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Processing</span>`;
-      if (status === 'Rejected') return `<span class="bg-red-100 text-red-700 text-[11px] font-bold px-2.5 py-1 rounded-full">✕ Rejected</span>`;
-      return `<span class="bg-amber-100 text-amber-700 text-[11px] font-bold px-2.5 py-1 rounded-full">● Pending</span>`;
+      try {
+        await apiFetch('/api/orders', { method: 'POST', body: JSON.stringify(payload) });
+        document.getElementById('playerIdInput').value = '';
+        document.getElementById('orderSenderNumber').value = '';
+        document.getElementById('orderTrxId').value = '';
+        await Promise.all([loadWallet(), loadOrdersAndRender()]);
+        showToast('অর্ডার সফলভাবে সম্পন্ন হয়েছে!');
+        switchTab('orders');
+      } catch (err) {
+        showToast(err.message);
+      }
     }
 
     function renderRecentOrders() {
-      const orders = getDB('dsbd_orders', []).slice(0, 5);
       const box = document.getElementById('recentOrdersList');
-      if (orders.length === 0) {
+      const items = state.orders.slice(0, 5);
+      if (!items.length) {
         box.innerHTML = `<div class="text-xs text-gray-400 text-center py-3">এখনো কোনো অর্ডার নেই। প্রথম অর্ডারটি আপনিই করুন!</div>`;
         return;
       }
-      box.innerHTML = orders.map(o => `
-        <div class="flex items-center justify-between border-b border-gray-50 pb-2.5 last:border-0 last:pb-0">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-xs">
-              <i class="fa-solid fa-gamepad"></i>
+      box.innerHTML = items.map(o => {
+        const pid = String(o.playerId || '');
+        const masked = pid.length > 4 ? pid.slice(0, 4) + '****' : pid;
+        return `
+          <div class="flex items-center justify-between border-b border-gray-50 pb-2.5 last:border-0 last:pb-0">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-xs">
+                <i class="fa-solid fa-gamepad"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-gray-800">ID: ${escapeHtml(masked)}</div>
+                <div class="text-[11px] text-gray-500">${escapeHtml(o.packageName)} - ৳${Number(o.price)}</div>
+              </div>
             </div>
-            <div>
-              <div class="text-xs font-bold text-gray-800">ID: ${o.playerId.slice(0, 4)}****</div>
-              <div class="text-[11px] text-gray-500">${o.packageName} - ৳${o.price}</div>
-            </div>
+            ${statusBadge(o.status)}
           </div>
-          ${statusBadge(o.status)}
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function renderMyOrders() {
-      const orders = getDB('dsbd_orders', []);
       const box = document.getElementById('myOrdersList');
-      if (orders.length === 0) {
+      if (!state.orders.length) {
         box.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-sm text-gray-500 shadow-sm">আপনার কোনো অর্ডার পাওয়া যায়নি।</div>`;
         return;
       }
-      box.innerHTML = orders.map(o => `
+      box.innerHTML = state.orders.map(o => `
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-2.5">
           <div class="flex items-center justify-between border-b border-gray-100 pb-2">
-            <div class="font-extrabold text-gray-800 text-sm">Order #${o.id}</div>
+            <div class="font-extrabold text-gray-800 text-sm">Order #${escapeHtml(o.orderCode || o._id)}</div>
             ${statusBadge(o.status)}
           </div>
-          <div class="text-[11px] text-gray-400"><i class="fa-regular fa-calendar mr-1"></i>${o.date}</div>
+          <div class="text-[11px] text-gray-400"><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(o.createdAt ? new Date(o.createdAt).toLocaleString('en-GB') : '')}</div>
           <div class="space-y-1 text-xs">
-            <div class="flex justify-between"><span class="text-gray-500">Package</span><span class="font-bold text-gray-800">${o.packageName}</span></div>
-            <div class="flex justify-between"><span class="text-gray-500">Total Price</span><span class="font-bold text-purple-700">৳${o.price}.00</span></div>
-            <div class="flex justify-between"><span class="text-gray-500">Player ID</span><span class="font-bold text-gray-800">${o.playerId}</span></div>
-            <div class="flex justify-between"><span class="text-gray-500">Payment (${o.paymentMethod})</span><span class="font-mono text-[11px] text-gray-700">${o.trxId}</span></div>
+            <div class="flex justify-between"><span class="text-gray-500">Package</span><span class="font-bold text-gray-800">${escapeHtml(o.packageName)}</span></div>
+            <div class="flex justify-between"><span class="text-gray-500">Total Price</span><span class="font-bold text-purple-700">৳${Number(o.price)}.00</span></div>
+            <div class="flex justify-between"><span class="text-gray-500">Player ID</span><span class="font-bold text-gray-800">${escapeHtml(o.playerId)}</span></div>
+            <div class="flex justify-between"><span class="text-gray-500">Payment (${escapeHtml(o.paymentMethod)})</span><span class="font-mono text-[11px] text-gray-700">${escapeHtml(o.trxId)}</span></div>
           </div>
         </div>
       `).join('');
     }
 
-    // ==================== ADD MONEY ====================
-    function submitAddMoney() {
+    async function submitAddMoney() {
       const amount = Number(document.getElementById('addMoneyAmount').value);
-      const sender = document.getElementById('addMoneySender').value.trim();
+      const senderNumber = document.getElementById('addMoneySender').value.trim();
       const trxId = document.getElementById('addMoneyTrxId').value.trim();
       if (!amount || amount < 10) return showToast('সর্বনিম্ন ১০ টাকা অ্যাড করুন!');
-      if (!sender || !trxId) return showToast('bKash নম্বর ও TrxID দিন!');
+      if (!senderNumber || !trxId) return showToast('bKash নম্বর ও TrxID দিন!');
 
-      const reqs = getDB('dsbd_wallet_reqs', []);
-      reqs.unshift({
-        id: Math.floor(10000 + Math.random() * 90000),
-        amount, sender, trxId, status: 'Pending',
-        date: new Date().toLocaleString('en-GB')
-      });
-      setDB('dsbd_wallet_reqs', reqs);
-      document.getElementById('addMoneyAmount').value = '';
-      document.getElementById('addMoneySender').value = '';
-      document.getElementById('addMoneyTrxId').value = '';
-      showToast('অ্যাড মানি রিকোয়েস্ট পাঠানো হয়েছে! অ্যাডমিন ভেরিফাই করবেন।');
-      renderWalletHistory();
+      try {
+        await apiFetch('/api/wallet/request', {
+          method: 'POST',
+          body: JSON.stringify({ amount, senderNumber, trxId })
+        });
+        document.getElementById('addMoneyAmount').value = '';
+        document.getElementById('addMoneySender').value = '';
+        document.getElementById('addMoneyTrxId').value = '';
+        await loadWallet();
+        showToast('অ্যাড মানি রিকোয়েস্ট পাঠানো হয়েছে!');
+      } catch (err) {
+        showToast(err.message);
+      }
     }
 
     function renderWalletHistory() {
-      const reqs = getDB('dsbd_wallet_reqs', []);
       const box = document.getElementById('walletHistoryList');
-      if (reqs.length === 0) {
+      if (!state.walletRequests.length) {
         box.innerHTML = `<div class="text-gray-400 text-center py-2">কোনো রিকোয়েস্ট নেই।</div>`;
         return;
       }
-      box.innerHTML = reqs.map(r => `
+      box.innerHTML = state.walletRequests.map(r => `
         <div class="flex items-center justify-between border border-gray-100 rounded-xl p-2.5">
           <div>
-            <div class="font-bold text-gray-800">৳${r.amount} • ${r.sender}</div>
-            <div class="text-[10px] text-gray-500">TrxID: ${r.trxId}</div>
+            <div class="font-bold text-gray-800">৳${Number(r.amount)} • ${escapeHtml(r.senderNumber)}</div>
+            <div class="text-[10px] text-gray-500">TrxID: ${escapeHtml(r.trxId)}</div>
           </div>
           ${statusBadge(r.status)}
         </div>
       `).join('');
     }
 
-    // ==================== ACCOUNT & RANK JOURNEY ====================
     function renderAccountTab() {
-      const orders = getDB('dsbd_orders', []);
-      const totalSpend = orders
+      const totalSpend = state.orders
         .filter(o => o.status !== 'Rejected')
-        .reduce((sum, o) => sum + Number(o.price), 0);
+        .reduce((sum, o) => sum + Number(o.price || 0), 0);
 
-      document.getElementById('statOrdersCount').textContent = orders.length;
+      document.getElementById('statOrdersCount').textContent = state.orders.length;
       document.getElementById('statTotalSpend').textContent = totalSpend + ' Tk';
 
       const ranks = [
@@ -785,10 +756,9 @@
       }).join('');
     }
 
-    // Init
     renderCategories();
-    renderRecentOrders();
-    updateBalanceUI();
+    loadWallet();
+    loadOrdersAndRender();
   </script>
 </body>
 </html>
