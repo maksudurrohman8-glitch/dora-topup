@@ -1,4 +1,3 @@
-require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const fs = require('fs');
@@ -20,7 +19,6 @@ const pool = new Pool({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// স্ট্যাটিক ফাইল কোথায় আছে তা স্বয়ংক্রিয়ভাবে ধরা (public ফোল্ডার থাকলে সেটা, না থাকলে রুট)
 const publicDir = fs.existsSync(path.join(__dirname, 'public', 'index.html'))
   ? path.join(__dirname, 'public')
   : __dirname;
@@ -105,7 +103,7 @@ app.patch('/api/admin/orders/:id', requireAdmin, async (req, res) => {
   }
 });
 
-// Home page fallback (সব API ও /admin রাউটের নিচে রাখতে হবে)
+// Home page fallback
 app.get('*', (req, res) => {
   res.sendFile(resolveHtmlFile('index.html'));
 });
