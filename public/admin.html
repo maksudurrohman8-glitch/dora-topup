@@ -53,10 +53,10 @@
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="renderAll()" class="bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg text-xs font-bold">
+          <button type="button" onclick="renderAll()" class="bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg text-xs font-bold">
             <i class="fa-solid fa-rotate mr-1"></i> Refresh
           </button>
-          <button onclick="adminLogout()" class="bg-red-500 hover:bg-red-600 px-3 py-1.5 rounded-lg text-xs font-bold">
+          <button type="button" onclick="adminLogout()" class="bg-red-500 hover:bg-red-600 px-3 py-1.5 rounded-lg text-xs font-bold">
             Logout
           </button>
         </div>
@@ -86,13 +86,13 @@
 
       <!-- Navigation Tabs -->
       <div class="flex gap-2 overflow-x-auto pb-1">
-        <button onclick="showSection('orders')" id="tabBtn-orders" class="px-4 py-2 rounded-xl text-xs font-bold bg-purple-700 text-white shrink-0">
+        <button type="button" onclick="showSection('orders')" id="tabBtn-orders" class="px-4 py-2 rounded-xl text-xs font-bold bg-purple-700 text-white shrink-0">
           <i class="fa-solid fa-bag-shopping mr-1"></i> কাস্টমারের অর্ডার
         </button>
-        <button onclick="showSection('wallet')" id="tabBtn-wallet" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 border border-gray-200 shrink-0">
+        <button type="button" onclick="showSection('wallet')" id="tabBtn-wallet" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 border border-gray-200 shrink-0">
           <i class="fa-solid fa-wallet mr-1"></i> bKash অ্যাড মানি যাচাই
         </button>
-        <button onclick="showSection('packages')" id="tabBtn-packages" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 border border-gray-200 shrink-0">
+        <button type="button" onclick="showSection('packages')" id="tabBtn-packages" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 border border-gray-200 shrink-0">
           <i class="fa-solid fa-gem mr-1"></i> প্যাকেজ ম্যানেজমেন্ট
         </button>
       </div>
@@ -155,7 +155,7 @@
             </select>
             <input id="newPkgName" type="text" placeholder="প্যাকেজের নাম (যেমন: 2000 Diamond)" class="border border-gray-300 rounded-xl px-3 py-2 text-xs" />
             <input id="newPkgPrice" type="number" min="1" placeholder="দাম (BDT)" class="border border-gray-300 rounded-xl px-3 py-2 text-xs" />
-            <button onclick="addPackage()" class="brand-gradient text-white rounded-xl py-2 text-xs font-bold shadow">
+            <button type="button" onclick="addPackage()" class="brand-gradient text-white rounded-xl py-2 text-xs font-bold shadow">
               <i class="fa-solid fa-plus mr-1"></i> Add Package
             </button>
           </div>
@@ -367,8 +367,8 @@
           <td class="p-3 font-mono">${escapeHtml(r.trxId)}</td>
           <td class="p-3">
             ${r.status === 'Pending' ? `
-              <button onclick="reviewWallet('${escapeHtml(r._id)}', 'approve')" class="bg-emerald-500 text-white px-2.5 py-1 rounded text-[11px] font-bold mr-1">Approve</button>
-              <button onclick="reviewWallet('${escapeHtml(r._id)}', 'reject')" class="bg-red-500 text-white px-2.5 py-1 rounded text-[11px] font-bold">Reject</button>
+              <button type="button" onclick="reviewWallet('${escapeHtml(r._id)}', 'approve')" class="bg-emerald-500 text-white px-2.5 py-1 rounded text-[11px] font-bold mr-1">Approve</button>
+              <button type="button" onclick="reviewWallet('${escapeHtml(r._id)}', 'reject')" class="bg-red-500 text-white px-2.5 py-1 rounded text-[11px] font-bold">Reject</button>
             ` : `<span class="font-bold ${r.status === 'Completed' ? 'text-emerald-600' : 'text-red-500'}">${escapeHtml(r.status)}</span>`}
           </td>
         </tr>
@@ -402,8 +402,8 @@
             <input type="number" min="1" value="${Number(p.price)}" id="price-${escapeHtml(p._id)}" class="w-24 border border-gray-300 rounded-lg px-2 py-1 text-xs font-bold" />
           </td>
           <td class="p-3 space-x-1">
-            <button onclick="updatePkgPrice('${escapeHtml(p._id)}')" class="bg-blue-600 text-white px-2.5 py-1 rounded text-[11px] font-bold">Save</button>
-            <button onclick="deletePkg('${escapeHtml(p._id)}')" class="bg-red-500 text-white px-2.5 py-1 rounded text-[11px] font-bold">Delete</button>
+            <button type="button" onclick="updatePkgPrice('${escapeHtml(p._id)}')" class="bg-blue-600 text-white px-2.5 py-1 rounded text-[11px] font-bold">Save</button>
+            <button type="button" onclick="deletePkg('${escapeHtml(p._id)}')" class="bg-red-500 text-white px-2.5 py-1 rounded text-[11px] font-bold">Delete</button>
           </td>
         </tr>
       `).join('');
