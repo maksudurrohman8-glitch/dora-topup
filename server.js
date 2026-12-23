@@ -55,8 +55,20 @@ const defaultDb = {
       icon: 'fa-gem',
       color: 'from-purple-600 to-indigo-800',
       packages: [
-        { name: '115 Diamond', price: 79 },
-        { name: '240 Diamond', price: 158 }
+        { name: '25 Diamond', price: 25 },
+        { name: '50 Diamond', price: 40 },
+        { name: '115 Diamond', price: 90 },
+        { name: '240 Diamond', price: 158 },
+        { name: '355 Diamond', price: 237 },
+        { name: '480 Diamond', price: 316 },
+        { name: '505 Diamond', price: 338 },
+        { name: '610 Diamond', price: 400 },
+        { name: '850 Diamond', price: 558 },
+        { name: '1090 Diamond', price: 716 },
+        { name: '1240 Diamond', price: 795 },
+        { name: '2530 Diamond', price: 1590 },
+        { name: '5060 Diamond', price: 3200 },
+        { name: '10120 Diamond', price: 6400 }
       ]
     },
     {
@@ -66,8 +78,8 @@ const defaultDb = {
       icon: 'fa-calendar-check',
       color: 'from-fuchsia-600 to-purple-800',
       packages: [
-        { name: 'Weekly', price: 158 },
-        { name: 'Monthly', price: 760 }
+        { name: 'Weekly', price: 170 },
+        { name: 'Monthly', price: 820 }
       ]
     },
     {
@@ -80,11 +92,11 @@ const defaultDb = {
     },
     {
       id: 5,
-      title: 'Weekly Lite (BD)',
+      title: 'Weekly Lite',
       type: 'topup',
       icon: 'fa-bolt',
       color: 'from-blue-500 to-indigo-700',
-      packages: [{ name: 'Weekly Lite', price: 45 }]
+      packages: [{ name: 'Weekly Lite', price: 50 }]
     },
     {
       id: 6,
@@ -92,7 +104,7 @@ const defaultDb = {
       type: 'topup',
       icon: 'fa-arrow-trend-up',
       color: 'from-indigo-600 to-purple-900',
-      packages: [{ name: 'Full Level Up (1270 Diamond)', price: 400 }]
+      packages: [{ name: 'Full Level Up (1270 Diamond)', price: 420 }]
     }
   ],
   users: [],
@@ -276,48 +288,68 @@ app.post('/api/orders', async (req, res) => {
     const user = getAuthUser(req, db);
     if (!user) return res.status(401).json({ error: 'অর্ডার করতে আগে লগইন বা অ্যাকাউন্ট খুলুন।' });
 
-    const { categoryId, packageIndex, uid, trx } = req.body || {};
+    const { categoryId, packageIndex, uid, paymentMethod, trx } = req.body || {};
     const cleanUid = String(uid || '').trim();
+    const method = paymentMethod === 'wallet' ? 'wallet' : 'bkash';
     const cleanTrx = String(trx || '').trim();
-    if (!cleanUid) return res.status(400).json({ error: 'Player ID / UID দিন!' });
-    if (!cleanTrx) return res.status(400).json({ error: 'bKash Transaction ID (TrxID) দিন!' });
+
+    if (!cleanUid) return res.status(400).json({ error: 'গেমের আইডি কোড (UID) দিন!' });
 
     const cat = db.categories.find(c => Number(c.id) === Number(categoryId));
     const pkg = cat && Array.isArray(cat.packages) ? cat.packages[Number(packageIndex)] : null;
-    if (!pkg) return res.status(400).json({ error: 'Invalid package' });
+    if (!pkg) return res.status(400).json({ error: 'প্যাকেজ সঠিক নয়।' });
 
     const price = Number(pkg.price);
-    const duplicate = db.orders.some(o => String(o.trx || '').toLowerCase() === cleanTrx.toLowerCase());
-    if (duplicate) return res.status(400).json({ error: 'এই TrxID দিয়ে আগেই অর্ডার করা হয়েছে!' });
+    if (!Number.isFinite(price) || price <= 0) return res.status(400).json({ error: 'দাম সঠিক নয়।' });
+
+    const userRecord = db.users.find(u => u.id === user.id);
+    if (!userRecord) return res.status(404).json({ error: 'ইউজার পাওয়া যায়নি।' });
+
+    let status = 'Pending';
+    let finalTrx = 'WALLET';
+
+    if (method === 'wallet') {
+      const currentBalance = Number(userRecord.balance || 0);
+      if (currentBalance < price) {
+        return res.status(400).json({ error: `ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই। প্রয়োজন ৳${price}।` });
+      }
+      userRecord.balance = currentBalance - price;
+    } else {
+      if (!cleanTrx) return res.status(400).json({ error: 'bKash Transaction ID (TrxID) দিন!' });
+      const duplicate = db.orders.some(o => String(o.trx || '').toLowerCase() === cleanTrx.toLowerCase());
+      if (duplicate) return res.status(400).json({ error: 'এই TrxID দিয়ে আগেই অর্ডার করা হয়েছে!' });
+      finalTrx = cleanTrx;
+
+      db.deposits.unshift({
+        id: Date.now(),
+        userId: userRecord.id,
+        userName: userRecord.name,
+        phone: userRecord.phone,
+        amount: price,
+        trx: cleanTrx,
+        status: 'Pending'
+      });
+    }
 
     const orderId = Math.floor(736000 + Math.random() * 9000);
     db.orders.unshift({
       id: orderId,
-      userId: user.id,
-      userName: user.name,
-      phone: user.phone,
+      userId: userRecord.id,
+      userName: userRecord.name,
+      phone: userRecord.phone,
+      serviceTitle: cat.title,
       pkg: pkg.name,
       price,
       uid: cleanUid,
-      trx: cleanTrx,
-      method: 'bKash',
+      trx: finalTrx,
+      method: method === 'wallet' ? 'Wallet Pay' : 'bKash',
       date: new Date().toLocaleString('en-GB'),
-      status: 'Pending'
-    });
-
-    db.deposits.unshift({
-      id: Date.now(),
-      userId: user.id,
-      userName: user.name,
-      phone: user.phone,
-      amount: price,
-      trx: cleanTrx,
-      orderId,
-      status: 'Pending'
+      status
     });
 
     const saved = await writeDb(db);
-    res.json({ ok: true, state: buildPublicState(saved, user) });
+    const updatedUser = saved.users.find(u => u.id === user.id) || userRecord;
+    res.json({ ok: true, state: buildPublicState(saved, updatedUser) });
   } catch (err) {
     console.error('POST /api/orders error:', err);
     res.status(500).json({ error: 'Order failed' });
@@ -361,12 +393,6 @@ app.post('/api/admin/login', async (req, res) => {
     return res.json({ ok: true, adminState: db });
   }
   return res.status(401).json({ error: 'Invalid PIN' });
-});
-
-app.get('/api/admin/state', async (req, res) => {
-  if (!isAdmin(req)) return res.status(401).json({ error: 'Unauthorized' });
-  const db = await readDb();
-  res.json(db);
 });
 
 app.post('/api/admin/notice', async (req, res) => {
@@ -451,7 +477,14 @@ app.post('/api/admin/orders/:id', async (req, res) => {
   const db = await readDb();
   const ord = db.orders.find(o => Number(o.id) === Number(req.params.id));
   if (!ord || ord.status !== 'Pending') return res.status(404).json({ error: 'Not found' });
-  ord.status = req.body && req.body.status === 'Completed' ? 'Completed' : 'Rejected';
+
+  const nextStatus = req.body && req.body.status === 'Completed' ? 'Completed' : 'Rejected';
+  if (nextStatus === 'Rejected' && ord.method === 'Wallet Pay' && ord.userId) {
+    const u = db.users.find(x => x.id === ord.userId);
+    if (u) u.balance = Number(u.balance || 0) + Number(ord.price || 0);
+  }
+  ord.status = nextStatus;
+
   const saved = await writeDb(db);
   res.json({ ok: true, adminState: saved });
 });
