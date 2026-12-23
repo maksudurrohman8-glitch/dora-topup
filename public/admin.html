@@ -3,175 +3,215 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel - Diamond Shop BD</title>
+  <title>Admin Panel — Diamond Shop BD</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #0f172a; color: #f8fafc; padding: 16px; }
-    .card { max-width: 960px; margin: 20px auto; background: #1e293b; border-radius: 12px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
-    h1, h2 { margin-top: 0; color: #38bdf8; }
-    input, button, select { padding: 10px 14px; border-radius: 8px; border: 1px solid #334155; font-size: 15px; }
-    input, select { background: #0f172a; color: #f8fafc; width: 100%; margin-bottom: 12px; }
-    button { background: #0ea5e9; color: #fff; border: none; cursor: pointer; font-weight: 600; }
-    button:hover { background: #0284c7; }
-    button.danger { background: #ef4444; }
-    button.success { background: #22c55e; }
+    body { margin: 0; background: #f5f3ff; color: #111827; padding: 16px; }
+    .card { max-width: 1040px; margin: 16px auto; background: #fff; border: 1px solid #ddd6fe; border-radius: 16px; padding: 18px; }
+    h1, h2, h3 { margin-top: 0; color: #6d28d9; }
+    input, select, button { padding: 10px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 14px; }
+    input, select { width: 100%; margin-bottom: 10px; }
+    button { background: #6d28d9; color: #fff; border: none; font-weight: 700; cursor: pointer; }
+    button.ok { background: #16a34a; }
+    button.no { background: #dc2626; }
     .hidden { display: none; }
-    .table-wrap { overflow-x: auto; margin-top: 16px; }
-    table { width: 100%; border-collapse: collapse; min-width: 650px; }
-    th, td { padding: 10px; border-bottom: 1px solid #334155; text-align: left; font-size: 14px; }
-    th { color: #94a3b8; }
-    .msg { margin-top: 10px; padding: 10px; border-radius: 8px; font-size: 14px; }
-    .err { background: #450a0a; color: #fca5a5; }
-    .ok { background: #052e16; color: #86efac; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    .tab.active { background: #111827; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 10px; border-bottom: 1px solid #ede9fe; text-align: left; font-size: 13px; }
+    .msg { margin-top: 10px; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 13px; }
+    .err { background: #fee2e2; color: #991b1b; }
+    .suc { background: #dcfce7; color: #166534; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
   </style>
 </head>
 <body>
-
-  <!-- লগইন বক্স -->
-  <div id="loginBox" class="card" style="max-width: 400px;">
+  <div id="loginCard" class="card" style="max-width: 400px; margin-top: 48px;">
     <h2>Admin Login</h2>
-    <p style="color:#94a3b8; font-size:14px;">অ্যাডমিন প্যানেলে ঢুকতে PIN দাও:</p>
-    <input type="password" id="adminPin" placeholder="Enter Admin PIN" />
-    <button onclick="loginAdmin()" style="width:100%;">Login</button>
+    <p style="color:#6b7280;font-size:13px;">Render-এ সেট করা <code>ADMIN_PIN</code> দিন:</p>
+    <input type="password" id="pinInput" placeholder="Enter ADMIN_PIN" />
+    <button style="width:100%;" onclick="login()">Login</button>
     <div id="loginMsg"></div>
   </div>
 
-  <!-- ড্যাশবোর্ড -->
-  <div id="dashboard" class="card hidden">
+  <div id="panelCard" class="card hidden">
     <div class="topbar">
-      <h1>Diamond Shop BD - Admin</h1>
-      <div>
-        <button onclick="loadOrders()">Refresh Orders</button>
-        <button class="danger" onclick="logoutAdmin()">Logout</button>
+      <h1>Diamond Shop BD — Admin Panel</h1>
+      <div style="display:flex;gap:8px;">
+        <a href="/" style="padding:10px 12px;background:#ede9fe;color:#6d28d9;border-radius:10px;text-decoration:none;font-weight:700;">Home</a>
+        <button class="no" onclick="logout()">Logout</button>
       </div>
     </div>
 
-    <div id="dashMsg"></div>
+    <div class="tabs">
+      <button id="t-orders" class="tab active" onclick="showTab('orders')">Orders</button>
+      <button id="t-wallet" class="tab" onclick="showTab('wallet')">Add Money (bKash)</button>
+      <button id="t-packages" class="tab" onclick="showTab('packages')">Add Package/Offer</button>
+    </div>
 
-    <div class="table-wrap">
+    <div id="msgBox"></div>
+
+    <!-- Orders -->
+    <div id="sec-orders" class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>ID</th>
-            <th>UID / Player</th>
-            <th>Package</th>
-            <th>Amount</th>
-            <th>TrxID / Payment</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
+          <tr><th>ID</th><th>UID</th><th>Package</th><th>Amount</th><th>TrxID</th><th>Status</th><th>Action</th></tr>
         </thead>
-        <tbody id="ordersBody">
-          <tr><td colspan="7">লোড হচ্ছে...</td></tr>
-        </tbody>
+        <tbody id="ordersBody"></tbody>
       </table>
+    </div>
+
+    <!-- Wallet Requests -->
+    <div id="sec-wallet" class="table-wrap hidden">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Email</th><th>Amount</th><th>bKash TrxID</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody id="walletBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Add Package -->
+    <div id="sec-packages" class="hidden">
+      <h3>নতুন অফার বা প্যাকেজ যোগ করুন</h3>
+      <div class="grid-3">
+        <input id="pkgGame" placeholder="Game (যেমন: Free Fire)" value="Free Fire" />
+        <input id="pkgTitle" placeholder="Title (যেমন: Weekly Offer)" />
+        <input id="pkgPrice" type="number" placeholder="Price (যেমন: 155)" />
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;margin:8px 0 12px;font-weight:700;">
+        <input id="pkgIsOffer" type="checkbox" style="width:auto;margin:0;" /> Special Offer হিসেবে দেখাও
+      </label>
+      <button class="ok" onclick="addPackage()">Save Package</button>
     </div>
   </div>
 
   <script>
-    const TOKEN_KEY = 'diamond_admin_pin';
+    const KEY = 'diamond_admin_pin';
+    const pin = () => localStorage.getItem(KEY) || '';
 
-    function getPin() {
-      return localStorage.getItem(TOKEN_KEY) || '';
+    function showTab(name) {
+      ['orders', 'wallet', 'packages'].forEach(t => {
+        document.getElementById(`sec-${t}`).classList.toggle('hidden', t !== name);
+        document.getElementById(`t-${t}`).classList.toggle('active', t === name);
+      });
+      if (name === 'orders') loadOrders();
+      if (name === 'wallet') loadWallet();
     }
 
-    async function loginAdmin() {
-      const pin = document.getElementById('adminPin').value.trim();
+    async function login() {
+      const val = document.getElementById('pinInput').value.trim();
       const msg = document.getElementById('loginMsg');
-      msg.innerHTML = '';
-      if (!pin) {
-        msg.innerHTML = '<div class="msg err">PIN লিখো!</div>';
+      const res = await fetch('/api/admin/verify', { headers: { 'x-admin-pin': val } });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        msg.innerHTML = `<div class="msg err">${d.error || 'ভুল PIN'}</div>`;
         return;
       }
-
-      try {
-        const res = await fetch('/api/admin/orders', {
-          headers: { 'x-admin-pin': pin }
-        });
-        if (res.status === 401 || res.status === 403) {
-          msg.innerHTML = '<div class="msg err">ভুল PIN!</div>';
-          return;
-        }
-        if (!res.ok) throw new Error('Server error');
-        localStorage.setItem(TOKEN_KEY, pin);
-        showDashboard();
-      } catch (e) {
-        msg.innerHTML = '<div class="msg err">সার্ভারের সাথে কানেক্ট করা যায়নি।</div>';
-      }
-    }
-
-    function logoutAdmin() {
-      localStorage.removeItem(TOKEN_KEY);
-      document.getElementById('dashboard').classList.add('hidden');
-      document.getElementById('loginBox').classList.remove('hidden');
-      document.getElementById('adminPin').value = '';
-    }
-
-    function showDashboard() {
-      document.getElementById('loginBox').classList.add('hidden');
-      document.getElementById('dashboard').classList.remove('hidden');
+      localStorage.setItem(KEY, val);
+      document.getElementById('loginCard').classList.add('hidden');
+      document.getElementById('panelCard').classList.remove('hidden');
       loadOrders();
     }
 
+    function logout() {
+      localStorage.removeItem(KEY);
+      location.reload();
+    }
+
     async function loadOrders() {
-      const tbody = document.getElementById('ordersBody');
-      const dashMsg = document.getElementById('dashMsg');
-      dashMsg.innerHTML = '';
-      try {
-        const res = await fetch('/api/admin/orders', {
-          headers: { 'x-admin-pin': getPin() }
-        });
-        if (res.status === 401 || res.status === 403) {
-          logoutAdmin();
-          return;
-        }
-        const data = await res.json();
-        const orders = Array.isArray(data) ? data : (data.orders || []);
-        if (orders.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="7">কোনো অর্ডার পাওয়া যায়নি।</td></tr>';
-          return;
-        }
-        tbody.innerHTML = orders.map(o => `
-          <tr>
-            <td>${o.id ?? '-'}</td>
-            <td>${o.uid ?? o.player_id ?? '-'}</td>
-            <td>${o.package ?? o.item ?? '-'}</td>
-            <td>${o.amount ?? o.price ?? '-'}</td>
-            <td>${o.trx_id ?? o.trxid ?? o.payment ?? '-'}</td>
-            <td><strong>${o.status ?? 'pending'}</strong></td>
-            <td>
-              <button class="success" onclick="updateStatus('${o.id}', 'completed')">Done</button>
-              <button class="danger" onclick="updateStatus('${o.id}', 'rejected')">Reject</button>
-            </td>
-          </tr>
-        `).join('');
-      } catch (e) {
-        dashMsg.innerHTML = '<div class="msg err">অর্ডার লোড করতে সমস্যা হয়েছে।</div>';
-      }
+      const res = await fetch('/api/admin/orders', { headers: { 'x-admin-pin': pin() } });
+      if (!res.ok) return;
+      const data = await res.json();
+      const rows = data.orders || [];
+      document.getElementById('ordersBody').innerHTML = rows.map(o => `
+        <tr>
+          <td>#${o.id}</td>
+          <td>${o.uid}</td>
+          <td>${o.package}</td>
+          <td>৳${Number(o.amount)}</td>
+          <td>${o.trx_id || '-'}</td>
+          <td><strong>${o.status}</strong></td>
+          <td>
+            <button class="ok" onclick="updateOrder(${o.id}, 'completed')">Done</button>
+            <button class="no" onclick="updateOrder(${o.id}, 'rejected')">Reject</button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="7">কোনো অর্ডার নেই</td></tr>';
     }
 
-    async function updateStatus(id, status) {
-      const dashMsg = document.getElementById('dashMsg');
-      try {
-        const res = await fetch(`/api/admin/orders/${id}`, {
-          method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-admin-pin': getPin()
-          },
-          body: JSON.stringify({ status })
-        });
-        if (!res.ok) throw new Error('Failed');
-        dashMsg.innerHTML = `<div class="msg ok">অর্ডার #${id} আপডেট হয়েছে: ${status}</div>`;
+    async function updateOrder(id, status) {
+      const res = await fetch(`/api/admin/orders/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', 'x-admin-pin': pin() },
+        body: JSON.stringify({ status })
+      });
+      if (res.ok) {
+        document.getElementById('msgBox').innerHTML = `<div class="msg suc">Order #${id} → ${status}</div>`;
         loadOrders();
-      } catch (e) {
-        dashMsg.innerHTML = '<div class="msg err">স্ট্যাটাস আপডেট হয়নি।</div>';
       }
     }
 
-    if (getPin()) {
-      showDashboard();
+    async function loadWallet() {
+      const res = await fetch('/api/admin/wallet-requests', { headers: { 'x-admin-pin': pin() } });
+      if (!res.ok) return;
+      const data = await res.json();
+      const rows = data.requests || [];
+      document.getElementById('walletBody').innerHTML = rows.map(r => `
+        <tr>
+          <td>#${r.id}</td>
+          <td>${r.user_email}</td>
+          <td>৳${Number(r.amount)}</td>
+          <td>${r.trx_id}</td>
+          <td><strong>${r.status}</strong></td>
+          <td>
+            <button class="ok" onclick="updateWallet(${r.id}, 'approved')">Approve</button>
+            <button class="no" onclick="updateWallet(${r.id}, 'rejected')">Reject</button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="6">কোনো রিকোয়েস্ট নেই</td></tr>';
+    }
+
+    async function updateWallet(id, status) {
+      const res = await fetch(`/api/admin/wallet-requests/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', 'x-admin-pin': pin() },
+        body: JSON.stringify({ status })
+      });
+      if (res.ok) {
+        document.getElementById('msgBox').innerHTML = `<div class="msg suc">Wallet #${id} → ${status}</div>`;
+        loadWallet();
+      }
+    }
+
+    async function addPackage() {
+      const game = document.getElementById('pkgGame').value.trim();
+      const title = document.getElementById('pkgTitle').value.trim();
+      const price = Number(document.getElementById('pkgPrice').value);
+      const is_offer = document.getElementById('pkgIsOffer').checked;
+      const res = await fetch('/api/admin/packages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-admin-pin': pin() },
+        body: JSON.stringify({ game, title, price, is_offer })
+      });
+      if (res.ok) {
+        document.getElementById('msgBox').innerHTML = `<div class="msg suc">প্যাকেজ যোগ হয়েছে!</div>`;
+        document.getElementById('pkgTitle').value = '';
+        document.getElementById('pkgPrice').value = '';
+      }
+    }
+
+    if (pin()) {
+      fetch('/api/admin/verify', { headers: { 'x-admin-pin': pin() } })
+        .then(r => {
+          if (r.ok) {
+            document.getElementById('loginCard').classList.add('hidden');
+            document.getElementById('panelCard').classList.remove('hidden');
+            loadOrders();
+          }
+        });
     }
   </script>
 </body>
